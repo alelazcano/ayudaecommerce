@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Horas por país - Generador</title>
+  <style>
+    :root { --bg:#0b1220; --card:#111a2e; --txt:#eaf0ff; --muted:#a9b6d6; --border:#223055; --accent:#6ea8ff; }
+    *{ box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial; }
+    body{ margin:0; padding:24px; background:var(--bg); color:var(--txt); }
+    .wrap{ max-width:980px; margin:0 auto; display:grid; gap:16px; grid-template-columns: 1fr; }
+    @media(min-width:900px){ .wrap{ grid-template-columns: 380px 1fr; } }
+
+    .card{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    h1{ font-size:18px; margin:0 0 12px 0; }
+    label{ display:block; font-size:12px; color:var(--muted); margin:10px 0 6px; }
+    input, select, button, textarea{
+      width:100%; padding:10px 12px; border-radius:10px;
+      border:1px solid var(--border); background:#0f1730; color:var(--txt);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{ border-color:var(--accent); }
+    .row{ display:grid; gap:10px; grid-template-columns: 1fr 1fr; }
+    .row3{ display:grid; gap:10px; grid-template-columns: 1fr 1fr 1fr; }
+    .pillrow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .pill{ display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border); border-radius:999px; background:#0f1730; }
+    .pill button{ width:auto; padding:4px 8px; border-radius:999px; cursor:pointer; }
+    .small{ font-size:12px; color:var(--muted); line-height:1.4; }
+    .btnrow{ display:grid; gap:10px; grid-template-columns: 1fr; margin-top:12px; }
+    @media(min-width:900px){ .btnrow{ grid-template-columns: 1fr 1fr 1fr; } }
+    button{ cursor:pointer; }
+    button.primary{ background:var(--accent); border-color:transparent; color:#061027; font-weight:700; }
+    button.ghost{ background:transparent; }
+    .dest-list{ max-height:220px; overflow:auto; border:1px solid var(--border); border-radius:10px; padding:10px; background:#0f1730; }
+    .dest-item{ display:flex; gap:10px; align-items:center; padding:8px; border-radius:10px; }
+    .dest-item:hover{ background:#111c3a; }
+    .dest-item input{ width:auto; }
+    .preview{
+      border-radius:14px; border:1px dashed #2b3b66; padding:18px; background:#0f1730;
+      min-height:220px;
+    }
+    .preview h2{ margin:0 0 10px 0; font-size:14px; color:var(--muted); font-weight:600; }
+    pre{
+      margin:0; white-space:pre-wrap; word-break:break-word;
+      font-size:18px; line-height:1.35;
+    }
+    .fmtrow{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+    .fmtrow label{ margin:0; display:flex; align-items:center; gap:8px; color:var(--txt); font-size:13px; }
+    .fmtrow input{ width:auto; }
+    .notice{ margin-top:10px; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0b1430; color:var(--muted); font-size:12px; }
+    .ok{ color:#9bffb0; }
+    .err{ color:#ff9b9b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Generador de horarios por país</h1>
+      <div class="small">
+        Idea simple, salida lista para pegar en Canva. ¿Lo importante? Elegir <b>fecha + hora + zona</b> para que el horario de verano no te traicione.
+      </div>
+
+      <label>Fecha y hora (en zona base)</label>
+      <input id="dt" type="datetime-local" />
+
+      <label>Zona base</label>
+      <select id="baseZone"></select>
+
+      <div class="row">
+        <div>
+          <label>Formato</label>
+          <div class="fmtrow">
+            <label><input type="radio" name="fmt" value="list" checked /> Lista</label>
+            <label><input type="radio" name="fmt" value="inline" /> Inline</label>
+          </div>
+        </div>
+        <div>
+          <label>Separador (inline)</label>
+          <input id="sep" value=" / " />
+        </div>
+      </div>
+
+      <label>Agregar destinos</label>
+      <input id="search" placeholder="Buscar: Argentina, Madrid, CDMX, Bogotá…" />
+      <div class="dest-list" id="destList"></div>
+
+      <div class="notice" id="status"></div>
+
+      <div class="btnrow">
+        <button class="primary" id="copyBtn">Copiar texto</button>
+        <button class="ghost" id="pngBtn">Descargar PNG</button>
+        <button class="ghost" id="svgBtn">Descargar SVG</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preview" id="capture">
+        <h2>Vista previa</h2>
+        <pre id="out">(Elegí fecha/hora, zona base y destinos)</pre>
+      </div>
+      <div class="notice small">
+        Tip: si tu infoproductor dice “10 Quito / Lima / Bogotá”, elegí la zona base correcta. Esto convierte usando zonas IANA (maneja DST).
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxon (front puro) -->
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <!-- html2canvas (export PNG) -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <script>
+    const { DateTime } = luxon;
+
+    // Presets (podés sumar los que quieras)
+    const ZONES = [
+      { key:"America/Guayaquil", name:"Quito (EC)", flag:"🇪🇨" },
+      { key:"America/Lima", name:"Lima (PE)", flag:"🇵🇪" },
+      { key:"America/Bogota", name:"Bogotá (CO)", flag:"🇨🇴" },
+      { key:"America/Argentina/Cordoba", name:"Argentina (Córdoba)", flag:"🇦🇷" },
+      { key:"America/Argentina/Buenos_Aires", name:"Argentina (Buenos Aires)", flag:"🇦🇷" },
+      { key:"America/Santiago", name:"Chile (Santiago)", flag:"🇨🇱" },
+      { key:"America/Montevideo", name:"Uruguay (Montevideo)", flag:"🇺🇾" },
+      { key:"America/Asuncion", name:"Paraguay (Asunción)", flag:"🇵🇾" },
+      { key:"America/La_Paz", name:"Bolivia (La Paz)", flag:"🇧🇴" },
+      { key:"America/Mexico_City", name:"México (CDMX)", flag:"🇲🇽" },
+      { key:"America/Caracas", name:"Venezuela (Caracas)", flag:"🇻🇪" },
+      { key:"America/Panama", name:"Panamá", flag:"🇵🇦" },
+      { key:"America/Costa_Rica", name:"Costa Rica", flag:"🇨🇷" },
+      { key:"America/Guatemala", name:"Guatemala", flag:"🇬🇹" },
+      { key:"America/El_Salvador", name:"El Salvador", flag:"🇸🇻" },
+      { key:"America/Havana", name:"Cuba (La Habana)", flag:"🇨🇺" },
+      { key:"Europe/Madrid", name:"España (Madrid)", flag:"🇪🇸" },
+      { key:"Europe/Lisbon", name:"Portugal (Lisboa)", flag:"🇵🇹" },
+      { key:"America/Sao_Paulo", name:"Brasil (São Paulo)", flag:"🇧🇷" }
+    ];
+
+    const dtEl = document.getElementById("dt");
+    const baseZoneEl = document.getElementById("baseZone");
+    const searchEl = document.getElementById("search");
+    const destListEl = document.getElementById("destList");
+    const outEl = document.getElementById("out");
+    const statusEl = document.getElementById("status");
+    const sepEl = document.getElementById("sep");
+
+    const copyBtn = document.getElementById("copyBtn");
+    const pngBtn = document.getElementById("pngBtn");
+    const svgBtn = document.getElementById("svgBtn");
+
+    // Defaults razonables
+    (function initDefaults(){
+      const now = new Date();
+      const pad = (n)=> String(n).padStart(2,"0");
+      const local = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      dtEl.value = local;
+    })();
+
+    // Fill base zones
+    function fillZones(){
+      baseZoneEl.innerHTML = "";
+      for (const z of ZONES.slice(0,3)) { // por defecto: Quito/Lima/Bogotá
+        const opt = document.createElement("option");
+        opt.value = z.key;
+        opt.textContent = `${z.flag} ${z.name}`;
+        baseZoneEl.appendChild(opt);
+      }
+      baseZoneEl.value = "America/Guayaquil";
+    }
+
+    // Destinations checklist
+    let selected = new Set(["America/Argentina/Cordoba","America/Mexico_City","Europe/Madrid"]);
+
+    function renderDestList(){
+      const q = (searchEl.value || "").toLowerCase().trim();
+      const filtered = ZONES.filter(z =>
+        !["America/Guayaquil","America/Lima","America/Bogota"].includes(z.key) && // base típicas fuera de destinos
+        (q === "" || (z.name.toLowerCase().includes(q) || z.key.toLowerCase().includes(q)))
+      );
+
+      destListEl.innerHTML = "";
+      for (const z of filtered) {
+        const row = document.createElement("div");
+        row.className = "dest-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = selected.has(z.key);
+        cb.addEventListener("change", () => {
+          if (cb.checked) selected.add(z.key);
+          else selected.delete(z.key);
+          update();
+        });
+
+        const txt = document.createElement("div");
+        txt.innerHTML = `<b>${z.flag} ${z.name}</b><div class="small">${z.key}</div>`;
+
+        row.appendChild(cb);
+        row.appendChild(txt);
+        destListEl.appendChild(row);
+      }
+    }
+
+    function fmtTime(dt){
+      return dt.toFormat("HH:mm");
+    }
+
+    function getFmt(){
+      return document.querySelector('input[name="fmt"]:checked')?.value || "list";
+    }
+
+    function buildOutput(){
+      const baseZone = baseZoneEl.value;
+      const isoLocal = dtEl.value;
+
+      if (!isoLocal) {
+        return { ok:false, msg:"Elegí una fecha y hora.", text:"" };
+      }
+
+      // Interpretamos el datetime-local como hora en zona base
+      const baseDT = DateTime.fromISO(isoLocal, { zone: baseZone });
+      if (!baseDT.isValid) {
+        return { ok:false, msg:"Fecha/hora inválida.", text:"" };
+      }
+
+      const baseMeta = ZONES.find(z => z.key === baseZone) || { name: baseZone, flag:"🕒" };
+      const items = [];
+
+      // Incluimos base primero
+      items.push({
+        key: baseZone,
+        line: `${baseMeta.flag} ${baseMeta.name} ${fmtTime(baseDT)}`
+      });
+
+      // Destinos
+      const dests = Array.from(selected).map(k => ZONES.find(z => z.key === k)).filter(Boolean);
+      for (const z of dests) {
+        const converted = baseDT.setZone(z.key);
+        if (!converted.isValid) continue;
+        items.push({
+          key: z.key,
+          line: `${z.flag} ${z.name} ${fmtTime(converted)}`
+        });
+      }
+
+      const format = getFmt();
+      let text = "";
+      if (format === "inline") {
+        const sep = sepEl.value ?? " / ";
+        text = items.map(i => i.line.replace(/ \(.+\) /, " ").replace(/\s+/g," ").trim()).join(sep);
+      } else {
+        text = items.map(i => i.line).join("\n");
+      }
+
+      // Mensaje status: mostramos fecha base y confirmación DST implícita
+      const msg = `OK: ${baseDT.toFormat("yyyy-LL-dd")} · Base: ${baseMeta.name} (${baseZone})`;
+      return { ok:true, msg, text, baseDT, items };
+    }
+
+    function update(){
+      const res = buildOutput();
+      if (!res.ok) {
+        statusEl.innerHTML = `<span class="err">✖ ${res.msg}</span>`;
+        outEl.textContent = res.text || "(Completa los campos)";
+        return;
+      }
+      statusEl.innerHTML = `<span class="ok">✔ ${res.msg}</span>`;
+      outEl.textContent = res.text;
+    }
+
+    async function copyText(){
+      const res = buildOutput();
+      if (!res.ok) return;
+      try {
+        await navigator.clipboard.writeText(res.text);
+        statusEl.innerHTML = `<span class="ok">✔ Copiado al portapapeles.</span>`;
+      } catch(e) {
+        statusEl.innerHTML = `<span class="err">✖ No pude copiar (tu navegador bloqueó permisos). Seleccioná y copiá manualmente.</span>`;
+      }
+    }
+
+    async function downloadPNG(){
+      const res = buildOutput();
+      if (!res.ok) return;
+
+      const node = document.getElementById("capture");
+      const canvas = await html2canvas(node, { backgroundColor: null, scale: 2 });
+      const url = canvas.toDataURL("image/png");
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "horarios.png";
+      a.click();
+      statusEl.innerHTML = `<span class="ok">✔ PNG descargado.</span>`;
+    }
+
+    function downloadSVG(){
+      const res = buildOutput();
+      if (!res.ok) return;
+
+      // SVG simple con texto (más confiable que “capturar DOM” para SVG)
+      const lines = res.text.split("\n");
+      const fontSize = 28;
+      const lineHeight = Math.round(fontSize * 1.35);
+      const padding = 24;
+      const width = 900;
+      const height = padding*2 + (lines.length+1)*lineHeight;
+
+      const esc = (s) => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const textEls = lines.map((ln, i) =>
+        `<text x="${padding}" y="${padding + (i+1)*lineHeight}" font-size="${fontSize}" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">${esc(ln)}</text>`
+      ).join("");
+
+      const title = `Horarios (${res.baseDT.toFormat("yyyy-LL-dd")})`;
+      const svg =
+`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  <rect x="0" y="0" width="${width}" height="${height}" rx="18" fill="#0f1730"/>
+  <text x="${padding}" y="${padding + lineHeight}" font-size="18" fill="#a9b6d6" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">${esc(title)}</text>
+  <g fill="#eaf0ff" transform="translate(0, ${lineHeight})">
+    ${textEls}
+  </g>
+</svg>`;
+
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "horarios.svg";
+      a.click();
+      URL.revokeObjectURL(url);
+      statusEl.innerHTML = `<span class="ok">✔ SVG descargado.</span>`;
+    }
+
+    // events
+    fillZones();
+    renderDestList();
+    update();
+
+    dtEl.addEventListener("change", update);
+    baseZoneEl.addEventListener("change", update);
+    searchEl.addEventListener("input", renderDestList);
+    sepEl.addEventListener("input", update);
+    document.querySelectorAll('input[name="fmt"]').forEach(r => r.addEventListener("change", update));
+
+    copyBtn.addEventListener("click", copyText);
+    pngBtn.addEventListener("click", downloadPNG);
+    svgBtn.addEventListener("click", downloadSVG);
+  </script>
+</body>
+</html>
