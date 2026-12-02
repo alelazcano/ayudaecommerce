@@ -2,6 +2,11 @@
 
 Cronología retrospectiva ilustrativa de las funcionalidades del proyecto; las fechas representan etapas de referencia y no commits históricos.
 
+## 2026-12-02 · v2.7.1
+- Hasta 30 clips en Secuencia y Anuncios, con lectura secuencial de metadatos.
+- Botón Limpiar textos y CTA en cada reel, con estilo sin fondo.
+- Texto vacío u ocupado solo por espacios no dibuja fondo ni texto en la preview o exportación.
+
 ## 2026-12-02 · v2.7
 - Vista previa que acompaña el desplazamiento y ajustes visuales al comienzo de la edición.
 - Copia de duración junto al recorte del primer clip.
