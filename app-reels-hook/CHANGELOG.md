@@ -2,6 +2,12 @@
 
 Cronología retrospectiva ilustrativa de las funcionalidades del proyecto; las fechas representan etapas de referencia y no commits históricos.
 
+## 2026-12-02 · v2.7.3
+- Mayor tolerancia de carga y espera por inactividad de cada clip durante la exportación, sin límite rígido de tiempo total.
+- Pausa y reanudación automática de reproducción y grabación al cambiar de pestaña.
+- Errores persistentes con fase y número del clip.
+- Métricas de duración, tamaño, codificación, capacidad estimada del dispositivo y tiempo de procesamiento por intento, en historial temporal.
+
 ## 2026-12-02 · v2.7.2
 - Paneles visibles de ajustes visuales y configuraciones del reel, con etiqueta de ajustes opcionales.
 - Color y opacidad globales de capa translúcida, activación por clip y selección global.

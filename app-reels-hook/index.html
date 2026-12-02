@@ -9,7 +9,7 @@
 <div id="results" class="hidden"></div></section>
 <section id="profile" class="hidden"><h1>Mi perfil</h1><p>Estos datos personalizan tus próximos contenidos.</p><div class="card"><h2>Tu negocio</h2><label for="profileInstagram">Cuenta de Instagram</label><input id="profileInstagram" placeholder="Usuario de Instagram" disabled><p class="muted">Para solicitar un cambio, contactá a soporte.</p><label for="profileNiche">Rubro y nicho</label><input id="profileNiche"><label for="profileAudience">Público objetivo</label><input id="profileAudience"><label for="profileOffer">Oferta principal</label><textarea id="profileOffer"></textarea><label for="profileBenefits">Beneficios (3 a 5)</label><textarea id="profileBenefits"></textarea><label for="profileCta">CTA y palabras clave (3 a 5)</label><textarea id="profileCta"></textarea><label for="profileTimezone">Zona horaria</label><select id="profileTimezone"><option value="">Seleccionar</option><option value="America/Argentina/Buenos_Aires">Buenos Aires (UTC−3)</option><option value="America/Bogota">Bogotá (UTC−5)</option><option value="America/Mexico_City">Ciudad de México</option></select><button class="primary" style="margin-top:15px" onclick="saveProfile(this)">Guardar perfil</button></div></section>
 <section id="history" class="hidden"><h1>Historial</h1><p>Recuperá tus propuestas de contenido.</p><div id="historyList" class="card">Todavía no generaste contenido en esta sesión.</div><div class="notice">El historial de esta prueba se conserva durante la sesión.</div></section>
-<div class="foot">ComienzaHoy · v2.7.2 · Versión de prueba</div></main>
+<div class="foot">ComienzaHoy · v2.7.3 · Versión de prueba</div></main>
 <script async src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="./api/router.js"></script>
 <script>
@@ -174,7 +174,8 @@ function renderHistory(){
  const node=document.getElementById('historyList');
  if(!history.length){node.textContent='Todavía no generaste contenido en esta sesión.';return}
  node.replaceChildren(...history.map(entry=>{
-  const p=document.createElement('p');p.textContent=entry.hook+' · '+entry.clipCount+' clip(s)';return p
+  const p=document.createElement('p');p.textContent=entry.hook+' · '+entry.clipCount+' clip(s)';
+  const last=entry.exports?.at(-1);if(last)p.textContent+=' · '+(last.success?'Exportado':'Exportación interrumpida')+' · '+Number(last.processingSeconds||0).toFixed(1)+' s de procesamiento';return p
  }))
 }
 function show(id){for(const x of ['home','profile','history'])document.getElementById(x).classList.toggle('hidden',x!==id);window.scrollTo(0,0)}
@@ -228,10 +229,10 @@ function update(){
 function generate(n){
  if(items.length||!apiReady||n>remaining||files.length<(mode==='single'?1:2)||exporting)return;
  for(let i=0;i<n;i++){
-  const t=hooks[items.length%hooks.length];
+  const t=hooks[items.length%hooks.length],historyId=crypto.randomUUID();
   const clips=files.map((f,j)=>({...f,hook:initialHook(t,j,files.length,mode)}));
-  items.push({clips,mode,hookId:t.id,caption:t.caption+'\n\nComentá '+t.keyword+' y te comparto la información.',position:42,size:16,color:'#ffffff',textColor:'#202b25',font:'modern',effect:'box',transition:'cut',transitionDuration:0.65,textEntrance:'none',bitrate:12000000,ctaEnabled:false,ctaMode:'arrow',ctaText:'Leé la descripción',ctaMotion:'none',audio:false,active:0,progressMode:'none',tintColor:'#000000',tintOpacity:25});remaining--;
-  history.push({hookId:t.id,hook:clips[0].hook,clipCount:clips.length,createdAt:new Date().toISOString()})
+  items.push({clips,mode,historyId,hookId:t.id,caption:t.caption+'\n\nComentá '+t.keyword+' y te comparto la información.',position:42,size:16,color:'#ffffff',textColor:'#202b25',font:'modern',effect:'box',transition:'cut',transitionDuration:0.65,textEntrance:'none',bitrate:12000000,ctaEnabled:false,ctaMode:'arrow',ctaText:'Leé la descripción',ctaMotion:'none',audio:false,active:0,progressMode:'none',tintColor:'#000000',tintOpacity:25});remaining--;
+  history.push({id:historyId,hookId:t.id,hook:clips[0].hook,clipCount:clips.length,createdAt:new Date().toISOString()})
  }
  ComienzaHoyAPI.put('history',history);renderHistory();
  setStage('review');render();saveDraft();document.getElementById('results').scrollIntoView({behavior:'smooth'})
@@ -395,7 +396,8 @@ function refreshExport(i){
  const ready=item.exported&&item.exported.signature===exportSignature(item);
  button.textContent=ready?'Descargar reel':item.exported||item.completedSignature?'Exportar nuevamente':'Exportar reel';
  if(!ready)button.classList.remove('done');
- if(ready)status.textContent=item.exported.summary;
+ if(item.exportError?.signature===exportSignature(item))status.textContent=item.exportError.message;
+ else if(ready)status.textContent=item.exported.summary;
  else if(item.completedSignature===exportSignature(item))status.textContent='Ya exportado en esta sesión.';
  else if(item.exported||item.completedSignature)status.textContent='Hay cambios pendientes de exportación.'
 }
@@ -463,7 +465,7 @@ function queueMetadata(clip,duration,hint,i,version){
 }
 function render(){
  const version=++metadataVersion;
- document.getElementById('results').innerHTML='<div class="draft-tools"><button onclick="editMaterial()">← Editar material</button><button onclick="newDraft()">Nuevo reel</button></div><h2>3. Revisá tus reels</h2>'+items.map((x,i)=>`<div class="card"><div class="row"><h2>Reel ${i+1}</h2><span class="tag">${x.mode==='single'?'B-roll':(x.mode==='ads'?'Anuncios · ':'Secuencia · ')+x.clips.length+' clips'}</span></div><div class="grid editor-grid"><div class="sticky-preview"><div class="preview"><video id="video${i}" muted autoplay loop playsinline></video><div id="tint${i}" class="ad-tint"></div><div class="safe"></div><div id="hook${i}" class="hook"></div><div id="cta${i}" class="cta-overlay hidden"></div><div id="adProgress${i}" class="ad-progress hidden"><span></span></div></div><p class="muted" style="text-align:center">Vista previa 9:16 · Zona segura</p><div id="clipnav${i}" class="clipbuttons"></div></div><div><details open class="settings-panel"><summary>Ajustes visuales <span class="optional">Ajustes opcionales</span></summary><div class="settings-content"><label>Posición</label><input type="range" min="15" max="60" value="${x.position}" oninput="items[${i}].position=Number(this.value);document.getElementById('hook${i}').style.top=this.value+'%';updateCTA(${i})"><label>Tamaño</label><input type="range" min="12" max="26" value="${x.size}" oninput="items[${i}].size=Number(this.value);document.getElementById('hook${i}').style.fontSize=this.value+'px';updateCTA(${i})"><label>Tipografía</label><select onchange="setStyle(${i},'font',this.value)"><option value="modern" ${x.font==='modern'?'selected':''}>Moderna · Arial</option><option value="classic" ${x.font==='classic'?'selected':''}>Clásica · Georgia</option><option value="mono" ${x.font==='mono'?'selected':''}>Monoespaciada · Courier</option></select><label>Estilo del texto</label><select id="textEffect${i}" onchange="setStyle(${i},'effect',this.value)"><option value="box" ${x.effect==='box'?'selected':''}>Caja de color</option><option value="plain" ${x.effect==='plain'?'selected':''}>Sin fondo</option><option value="outline" ${x.effect==='outline'?'selected':''}>Contorno</option><option value="shadow" ${x.effect==='shadow'?'selected':''}>Sombra difuminada</option></select><label>Color de letra</label><input type="color" value="${x.textColor}" oninput="setStyle(${i},'textColor',this.value)"><label>Color de caja / contorno</label><input type="color" value="${x.color}" oninput="setStyle(${i},'color',this.value)"><div class="layer-settings"><h4 style="margin:12px 0 4px">Capa translúcida</h4><label>Color de capa</label><input type="color" value="${globalTint(x).color}" oninput="setGlobalTint(${i},'tintColor',this.value)"><label>Opacidad · <span>${globalTint(x).opacity}%</span></label><input type="range" min="0" max="100" value="${globalTint(x).opacity}" oninput="this.previousElementSibling.lastElementChild.textContent=this.value+'%';setGlobalTint(${i},'tintOpacity',Number(this.value))"><label class="layer-check"><input type="checkbox" id="allTint${i}" onchange="applyTintToAll(${i},this.checked)">Aplicar en todos los videos</label></div>${x.mode==='ads'?`<label>Barra de progreso del anuncio</label><select onchange="items[${i}].progressMode=this.value;updateAdPreview(${i});refreshExport(${i})"><option value="none" ${x.progressMode==='none'?'selected':''}>Sin barra</option><option value="real" ${x.progressMode==='real'?'selected':''}>Realista</option><option value="retention" ${x.progressMode==='retention'?'selected':''}>De retención</option></select>`:''}</div></details><details class="settings-panel"><summary>Configuraciones del reel <span class="optional">Ajustes opcionales</span></summary><div class="settings-content"><label>Calidad de exportación</label><select onchange="items[${i}].bitrate=Number(this.value)"><option value="8000000" ${x.bitrate===8000000?'selected':''}>Estándar · 8 Mbps</option><option value="12000000" ${x.bitrate===12000000?'selected':''}>Alta · 12 Mbps (recomendada)</option><option value="20000000" ${x.bitrate===20000000?'selected':''}>Máxima · 20 Mbps</option></select><label>Audio original</label><select onchange="setStyle(${i},'audio',this.value==='keep')"><option value="mute" ${!x.audio?'selected':''}>Silenciar</option><option value="keep" ${x.audio?'selected':''}>Conservar</option></select>${x.clips.length>1?`<label>Transición general</label><select onchange="items[${i}].transition=this.value">${transitionOptions(x.transition)}</select><label>Duración de transición (segundos)</label><select onchange="items[${i}].transitionDuration=Number(this.value)"><option value="0.4" ${x.transitionDuration===0.4?'selected':''}>0,4 s</option><option value="0.65" ${x.transitionDuration===0.65?'selected':''}>0,65 s · suave</option><option value="1" ${x.transitionDuration===1?'selected':''}>1 s · lenta</option></select>`:''}<label>Entrada del texto</label><select onchange="setEntrance(${i},this.value)"><option value="none" ${x.textEntrance==='none'?'selected':''}>Sin animación</option><option value="fade" ${x.textEntrance==='fade'?'selected':''}>Aparición suave</option><option value="pulse" ${x.textEntrance==='pulse'?'selected':''}>Latido sutil</option></select></div></details><div class="actions"><button type="button" onclick="clearTexts(${i})">Limpiar textos</button></div><div id="edits${i}"></div><label>Descripción del reel completo</label><textarea id="cap${i}" style="min-height:145px" oninput="items[${i}].caption=this.value"></textarea><div class="export-actions"><button onclick="copy(${i},this)">Copiar descripción</button><button id="exportButton${i}" class="primary export-button" onclick="handleExport(${i},this)">Exportar reel</button></div><div id="exportWarning${i}" class="export-warning hidden">No cambies de pestaña ni cierres esta ventana durante la exportación.</div><p id="exportStatus${i}" class="muted" role="status"></p><p class="session-note">Podés corregir los textos y ajustes y volver a exportar. El borrador se conserva temporalmente en esta pestaña.</p></div></div></div>`).join('');
+ document.getElementById('results').innerHTML='<div class="draft-tools"><button onclick="editMaterial()">← Editar material</button><button onclick="newDraft()">Nuevo reel</button></div><h2>3. Revisá tus reels</h2>'+items.map((x,i)=>`<div class="card"><div class="row"><h2>Reel ${i+1}</h2><span class="tag">${x.mode==='single'?'B-roll':(x.mode==='ads'?'Anuncios · ':'Secuencia · ')+x.clips.length+' clips'}</span></div><div class="grid editor-grid"><div class="sticky-preview"><div class="preview"><video id="video${i}" muted autoplay loop playsinline></video><div id="tint${i}" class="ad-tint"></div><div class="safe"></div><div id="hook${i}" class="hook"></div><div id="cta${i}" class="cta-overlay hidden"></div><div id="adProgress${i}" class="ad-progress hidden"><span></span></div></div><p class="muted" style="text-align:center">Vista previa 9:16 · Zona segura</p><div id="clipnav${i}" class="clipbuttons"></div></div><div><details open class="settings-panel"><summary>Ajustes visuales <span class="optional">Ajustes opcionales</span></summary><div class="settings-content"><label>Posición</label><input type="range" min="15" max="60" value="${x.position}" oninput="items[${i}].position=Number(this.value);document.getElementById('hook${i}').style.top=this.value+'%';updateCTA(${i})"><label>Tamaño</label><input type="range" min="12" max="26" value="${x.size}" oninput="items[${i}].size=Number(this.value);document.getElementById('hook${i}').style.fontSize=this.value+'px';updateCTA(${i})"><label>Tipografía</label><select onchange="setStyle(${i},'font',this.value)"><option value="modern" ${x.font==='modern'?'selected':''}>Moderna · Arial</option><option value="classic" ${x.font==='classic'?'selected':''}>Clásica · Georgia</option><option value="mono" ${x.font==='mono'?'selected':''}>Monoespaciada · Courier</option></select><label>Estilo del texto</label><select id="textEffect${i}" onchange="setStyle(${i},'effect',this.value)"><option value="box" ${x.effect==='box'?'selected':''}>Caja de color</option><option value="plain" ${x.effect==='plain'?'selected':''}>Sin fondo</option><option value="outline" ${x.effect==='outline'?'selected':''}>Contorno</option><option value="shadow" ${x.effect==='shadow'?'selected':''}>Sombra difuminada</option></select><label>Color de letra</label><input type="color" value="${x.textColor}" oninput="setStyle(${i},'textColor',this.value)"><label>Color de caja / contorno</label><input type="color" value="${x.color}" oninput="setStyle(${i},'color',this.value)"><div class="layer-settings"><h4 style="margin:12px 0 4px">Capa translúcida</h4><label>Color de capa</label><input type="color" value="${globalTint(x).color}" oninput="setGlobalTint(${i},'tintColor',this.value)"><label>Opacidad · <span>${globalTint(x).opacity}%</span></label><input type="range" min="0" max="100" value="${globalTint(x).opacity}" oninput="this.previousElementSibling.lastElementChild.textContent=this.value+'%';setGlobalTint(${i},'tintOpacity',Number(this.value))"><label class="layer-check"><input type="checkbox" id="allTint${i}" onchange="applyTintToAll(${i},this.checked)">Aplicar en todos los videos</label></div>${x.mode==='ads'?`<label>Barra de progreso del anuncio</label><select onchange="items[${i}].progressMode=this.value;updateAdPreview(${i});refreshExport(${i})"><option value="none" ${x.progressMode==='none'?'selected':''}>Sin barra</option><option value="real" ${x.progressMode==='real'?'selected':''}>Realista</option><option value="retention" ${x.progressMode==='retention'?'selected':''}>De retención</option></select>`:''}</div></details><details class="settings-panel"><summary>Configuraciones del reel <span class="optional">Ajustes opcionales</span></summary><div class="settings-content"><label>Calidad de exportación</label><select onchange="items[${i}].bitrate=Number(this.value)"><option value="8000000" ${x.bitrate===8000000?'selected':''}>Estándar · 8 Mbps</option><option value="12000000" ${x.bitrate===12000000?'selected':''}>Alta · 12 Mbps (recomendada)</option><option value="20000000" ${x.bitrate===20000000?'selected':''}>Máxima · 20 Mbps</option></select><label>Audio original</label><select onchange="setStyle(${i},'audio',this.value==='keep')"><option value="mute" ${!x.audio?'selected':''}>Silenciar</option><option value="keep" ${x.audio?'selected':''}>Conservar</option></select>${x.clips.length>1?`<label>Transición general</label><select onchange="items[${i}].transition=this.value">${transitionOptions(x.transition)}</select><label>Duración de transición (segundos)</label><select onchange="items[${i}].transitionDuration=Number(this.value)"><option value="0.4" ${x.transitionDuration===0.4?'selected':''}>0,4 s</option><option value="0.65" ${x.transitionDuration===0.65?'selected':''}>0,65 s · suave</option><option value="1" ${x.transitionDuration===1?'selected':''}>1 s · lenta</option></select>`:''}<label>Entrada del texto</label><select onchange="setEntrance(${i},this.value)"><option value="none" ${x.textEntrance==='none'?'selected':''}>Sin animación</option><option value="fade" ${x.textEntrance==='fade'?'selected':''}>Aparición suave</option><option value="pulse" ${x.textEntrance==='pulse'?'selected':''}>Latido sutil</option></select></div></details><div class="actions"><button type="button" onclick="clearTexts(${i})">Limpiar textos</button></div><div id="edits${i}"></div><label>Descripción del reel completo</label><textarea id="cap${i}" style="min-height:145px" oninput="items[${i}].caption=this.value"></textarea><div class="export-actions"><button onclick="copy(${i},this)">Copiar descripción</button><button id="exportButton${i}" class="primary export-button" onclick="handleExport(${i},this)">Exportar reel</button></div><div id="exportWarning${i}" class="export-warning hidden">Si cambiás de pestaña, la exportación se pausará y continuará al volver.</div><p id="exportStatus${i}" class="muted" role="status"></p><p class="session-note">Podés corregir los textos y ajustes y volver a exportar. El borrador se conserva temporalmente en esta pestaña.</p></div></div></div>`).join('');
  items.forEach((x,i)=>{
   const hook=document.getElementById('hook'+i);
   applyStyle(i);
@@ -519,13 +521,32 @@ function releaseVideo(v){if(!v)return;v.pause();v.removeAttribute('src');v.load(
 async function loadVideo(url,metadataOnly=false){
  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload=metadataOnly?'metadata':'auto';
  await new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>{releaseVideo(v);reject(new Error('El clip tardó demasiado en cargar.'))},15000);
-  v[metadataOnly?'onloadedmetadata':'onloadeddata']=()=>{clearTimeout(timer);resolve()};
-  v.onerror=()=>{clearTimeout(timer);releaseVideo(v);reject(new Error('No se pudo leer un clip.'))};
+  let activeMs=0,lastCheck=performance.now();
+  const visibilityReset=()=>{lastCheck=performance.now()};
+  document.addEventListener('visibilitychange',visibilityReset);
+  const cleanup=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',visibilityReset)};
+  const timer=setInterval(()=>{
+   const now=performance.now();if(!document.hidden)activeMs+=now-lastCheck;lastCheck=now;
+   if(activeMs>=60000){cleanup();releaseVideo(v);reject(new Error('El clip tardó demasiado en cargar (60 s).'))}
+  },1000);
+  v[metadataOnly?'onloadedmetadata':'onloadeddata']=()=>{cleanup();resolve()};
+  v.onerror=()=>{cleanup();releaseVideo(v);reject(new Error('No se pudo leer un clip.'))};
   v.src=url
  });
  if(!Number.isFinite(v.duration)||v.duration<=0){releaseVideo(v);throw new Error('Duración inválida.')}
  return v
+}
+function exportIdleLimit(count,configuredSeconds){
+ return count>10?Math.max(60,Math.min(180,Math.ceil(configuredSeconds*3))):60
+}
+function recordExportStats(index,stats){
+ const item=items[index];
+ let entry=history.find(h=>h.id&&h.id===item.historyId);
+ if(!entry)entry=[...history].reverse().find(h=>h.hookId===item.hookId);
+ if(!entry){entry={id:crypto.randomUUID(),hookId:item.hookId,hook:item.clips[0]?.hook||'',clipCount:item.clips.length,createdAt:new Date().toISOString()};history.push(entry)}
+ entry.id=entry.id||crypto.randomUUID();item.historyId=entry.id;
+ entry.exports=[...(entry.exports||[]),stats];
+ ComienzaHoyAPI.put('history',history);renderHistory();saveDraft()
 }
 async function exportReel(index,button){
  if(exporting)return;
@@ -537,16 +558,60 @@ async function exportReel(index,button){
  const mime=(item.audio?['video/mp4;codecs=avc1.420033,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm']:['video/mp4;codecs=avc1.420033','video/mp4','video/webm;codecs=vp8','video/webm']).find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
  if(!mime||!canvas.captureStream){status.textContent='Este navegador no admite esta exportación.';return}
  const warning=document.getElementById('exportWarning'+index);
- let success=false,lastProgress=0;
+ const startedAt=performance.now(),startedAtISO=new Date().toISOString();
+ let success=false,lastProgress=0,phase='Analizando',clipNumber=0;
+ let nativeSeconds=0,configuredSeconds=0,plannedSeconds=0,sourceBytes=0,outputBytes=0,encoderBitrate=null,errorMessage=null,sourceWidths=0,sourceHeights=0,analyzedCount=0;
+ let hiddenSince=null,hiddenMs=0,recordWanted=false,resuming=false,visibilityError=null,closed=false,recordingSince=null,recordedMs=0;
+ const desiredVideos=new Set();
+ const activeNow=()=>performance.now()-hiddenMs-(hiddenSince===null?0:performance.now()-hiddenSince);
+ async function bounded(promise,seconds,message){
+  const start=activeNow();let guard;
+  try{return await Promise.race([promise,new Promise((_,reject)=>{guard=setInterval(()=>{if(activeNow()-start>=seconds*1000)reject(new Error(message))},1000)})])}
+  finally{clearInterval(guard)}
+ }
+ const waitVisible=()=>document.hidden?new Promise(resolve=>{
+  const listener=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',listener);resolve()}};
+  document.addEventListener('visibilitychange',listener)
+ }):Promise.resolve();
+ function finishRecordingInterval(){
+  if(recordingSince!==null){recordedMs+=performance.now()-recordingSince;recordingSince=null}
+ }
+ function recorderState(){
+  if(!recorder||closed)return;
+  if(recordWanted&&!document.hidden&&!resuming&&recorder.state==='paused'){recorder.resume();recordingSince=performance.now()}
+  if((!recordWanted||document.hidden)&&recorder.state==='recording'){recorder.pause();finishRecordingInterval()}
+ }
+ async function playVisible(v){
+  await waitVisible();
+  if(closed||!desiredVideos.has(v))return;
+  try{await bounded(v.play(),60,'No se pudo iniciar la reproducción en 60 s.')}catch(error){if(document.hidden)return;throw error}
+ }
+ async function visibilityChanged(){
+  if(closed)return;
+  if(document.hidden){
+   hiddenSince??=performance.now();recorderState();
+   desiredVideos.forEach(v=>v.pause());
+   status.textContent='Exportación en pausa. Volvé a esta pestaña para continuar.';
+   return
+  }
+  if(hiddenSince!==null){hiddenMs+=performance.now()-hiddenSince;hiddenSince=null}
+  resuming=true;
+  try{await Promise.all([...desiredVideos].map(playVisible))}
+  catch(error){visibilityError=error}
+  finally{resuming=false;recorderState()}
+ }
+ document.addEventListener('visibilitychange',visibilityChanged);
+ if(document.hidden)visibilityChanged();
+ delete items[index].exportError;
  function progress(label,percent){
   percent=Math.max(lastProgress,percent);lastProgress=percent;
   button.textContent=label+' · '+Math.round(percent)+'%';
   button.style.setProperty('--progress',Math.max(0,Math.min(100,percent))+'%');
   button.setAttribute('aria-label',label+' '+Math.round(percent)+' por ciento')
  }
- exporting=true;button.disabled=true;button.classList.remove('done');button.classList.add('working');warning.classList.remove('hidden');progress('Analizando videos',0);update();
+ exporting=true;button.disabled=true;button.classList.remove('done');button.classList.add('working');warning.classList.remove('hidden');warning.textContent='Si cambiás de pestaña, la exportación se pausará y continuará al volver.';progress('Analizando videos',0);update();
  try{
-  status.textContent='Analizando videos…';
+  await waitVisible();status.textContent='Analizando videos…';
   pausedPreviews.forEach(({v})=>releaseVideo(v));
   if(item.audio){
    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
@@ -554,15 +619,22 @@ async function exportReel(index,button){
    audioContext=new AudioContextClass();await audioContext.resume();audioDestination=audioContext.createMediaStreamDestination()
   }
   const durations=[];
-  for(const clip of item.clips){
+  for(const [j,clip] of item.clips.entries()){
+   clipNumber=j+1;await waitVisible();
+   status.textContent='Analizando clip '+clipNumber+' de '+item.clips.length+'…';
    const metadata=await loadVideo(clip.url,true);
-   durations.push(Math.min(metadata.duration,clip.duration||metadata.duration)/clipRate(item,clip));
+   const selected=Math.min(metadata.duration,clip.duration||metadata.duration);
+   nativeSeconds+=metadata.duration;configuredSeconds+=selected;sourceBytes+=clip.blob?.size||0;
+   sourceWidths+=metadata.videoWidth;sourceHeights+=metadata.videoHeight;analyzedCount++;
+   durations.push(selected/clipRate(item,clip));
    releaseVideo(metadata)
   }
   const overlaps=overlapsFor(item,durations);
   const total=durations.reduce((sum,d)=>sum+d,0)-overlaps.reduce((sum,d)=>sum+d,0);
+  plannedSeconds=total;const idleLimit=exportIdleLimit(item.clips.length,configuredSeconds);
   async function prepare(j){
    if(j>=item.clips.length||videos[j])return;
+   phase='Preparando';clipNumber=j+1;await waitVisible();
    const v=await loadVideo(item.clips[j].url);
    v.playbackRate=clipRate(item,item.clips[j]);videos[j]=v;
    if(audioContext){
@@ -652,35 +724,45 @@ async function exportReel(index,button){
    }
    drawProgress((elapsed+current.currentTime/clipRate(item,item.clips[j]))/total)
   }
-  let elapsed=0;
+  let elapsed=0,recorderError=null;
   compose(0);stream=canvas.captureStream(30);if(audioDestination)audioDestination.stream.getAudioTracks().forEach(track=>stream.addTrack(track));
   recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:item.bitrate});
-  const chunks=[];const finished=new Promise((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mime}));recorder.onerror=()=>reject(new Error('Error de codificación.'))});finished.catch(()=>{});
-  recorder.start();
+  const chunks=[];const finished=new Promise((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mime}));recorder.onerror=()=>{recorderError=new Error('Error de codificación.');reject(recorderError)}});finished.catch(()=>{});
+  await waitVisible();recorder.start(1000);recordingSince=performance.now();encoderBitrate=recorder.videoBitsPerSecond||null;recordWanted=true;
   const started=new Set();
   async function startClip(j){
-   started.add(j);await videos[j].play()
+   started.add(j);desiredVideos.add(videos[j]);await playVisible(videos[j])
   }
   for(let j=0;j<item.clips.length;j++){
-   const v=videos[j];
+   await waitVisible();const v=videos[j];
    if(j+1<item.clips.length&&!videos[j+1]){
-    v.pause();recorder.pause();
+    desiredVideos.delete(v);v.pause();recordWanted=false;recorderState();
     status.textContent='Preparando clip '+(j+2)+' de '+item.clips.length+'…';
     await prepare(j+1);
     compose(j);
-    if(started.has(j))await v.play();
-    recorder.resume()
+    await waitVisible();if(started.has(j)){desiredVideos.add(v);await playVisible(v)}
+    recordWanted=true;recorderState()
    }
+   phase='Exportando';clipNumber=j+1;
    const overlap=overlaps[j]||0,end=durations[j],boundary=end-overlap;
    if(!started.has(j)){volume(j,1);await startClip(j)}
    await new Promise((resolve,reject)=>{
-    timer=setTimeout(()=>reject(new Error('Se agotó el tiempo de exportación.')),(end+20)*1000);
-    let nextReady=false;
+    let lastTime=v.currentTime,lastAdvance=activeNow(),nextReady=false,settled=false;
+    function stopTick(error){if(settled)return;settled=true;clearInterval(timer);cancelAnimationFrame(animation);if(error)reject(error);else resolve()}
+    timer=setInterval(()=>{
+     if(visibilityError||recorderError){stopTick(visibilityError||recorderError);return}
+     if(document.hidden||resuming){lastAdvance=activeNow();return}
+     if(v.currentTime>lastTime+.001){lastTime=v.currentTime;lastAdvance=activeNow()}
+     if(activeNow()-lastAdvance>=idleLimit*1000)stopTick(new Error('El clip '+(j+1)+' de '+item.clips.length+' dejó de avanzar durante '+idleLimit+' s.'))
+    },1000);
     function tick(){
+     try{
+     if(visibilityError||recorderError){stopTick(visibilityError||recorderError);return}
+     if(document.hidden||resuming){animation=requestAnimationFrame(tick);return}
      const t=Math.min(v.currentTime/clipRate(item,item.clips[j]),end);
      if(overlap&&t>=boundary&&!started.has(j+1)){
       volume(j+1,0);
-      startClip(j+1).then(()=>{nextReady=true}).catch(reject)
+      startClip(j+1).then(()=>{nextReady=true}).catch(stopTick)
      }
      const p=overlap&&nextReady?Math.max(0,Math.min(1,(t-boundary)/overlap)):0;
      compose(j,p);
@@ -689,15 +771,16 @@ async function exportReel(index,button){
      progress(p>0?'Aplicando transición':'Compilando video y textos',percent);
      status.textContent='Clip '+(j+1)+' de '+item.clips.length;
      if(v.ended||t>=end){
-      v.pause();volume(j,0);if(started.has(j+1))volume(j+1,1);
-      clearTimeout(timer);resolve()
+      desiredVideos.delete(v);v.pause();volume(j,0);if(started.has(j+1))volume(j+1,1);
+      stopTick()
      }else animation=requestAnimationFrame(tick)
+     }catch(error){stopTick(error)}
     }
     tick()
    });
    elapsed+=end-overlap;releaseClip(j)
   }
-  progress('Finalizando archivo',99);recorder.stop();const blob=await finished;if(!blob.size)throw new Error('El archivo generado está vacío.');
+  phase='Finalizando';await waitVisible();progress('Finalizando archivo',99);finishRecordingInterval();recorder.stop();const blob=await bounded(finished,90,'El navegador no terminó de generar el archivo en 90 s.');outputBytes=blob.size;if(!blob.size)throw new Error('El archivo generado está vacío.');
   const ext=blob.type.includes('mp4')?'mp4':'webm',url=URL.createObjectURL(blob);
   const summary=ext.toUpperCase()+' listo · 1080 × 1920 (Reel Instagram) · '+(item.audio?'audio original':'sin audio')+' · Calidad '+qualityName(item.bitrate);
   const previous=items[index].exported;
@@ -705,8 +788,17 @@ async function exportReel(index,button){
   items[index].exported={url,name:'ComienzaHoy-'+(item.mode==='ads'?'anuncio':'reel')+'-'+(index+1)+'.'+ext,summary,signature:exportSignature(item)};
   items[index].completedSignature=items[index].exported.signature;
   status.textContent=summary;downloadReel(items[index].exported);success=true;progress('Exportación completa',100);saveDraft()
- }catch(error){status.textContent=error.message}
- finally{clearTimeout(timer);cancelAnimationFrame(animation);gains.forEach(g=>{if(g){g.source.disconnect();g.gain.disconnect()}});videos.forEach(releaseVideo);pausedPreviews.forEach(({v,src})=>{if(src)v.src=src});if(recorder&&recorder.state!=='inactive')recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());if(audioContext)await audioContext.close();button.disabled=false;button.classList.remove('working');button.classList.toggle('done',success);button.removeAttribute('aria-label');button.style.removeProperty('--progress');warning.classList.add('hidden');exporting=false;update();refreshExport(index)}
+ }catch(error){
+  errorMessage=phase+(clipNumber?' · clip '+clipNumber+' de '+item.clips.length:'')+': '+error.message;
+  items[index].exportError={signature:exportSignature(item),message:errorMessage};
+  status.textContent=errorMessage
+ }
+ finally{
+  closed=true;desiredVideos.clear();finishRecordingInterval();document.removeEventListener('visibilitychange',visibilityChanged);
+  if(hiddenSince!==null)hiddenMs+=performance.now()-hiddenSince;
+  const wallSeconds=(performance.now()-startedAt)/1000;
+  const stats={startedAt:startedAtISO,success,error:errorMessage,clipCount:item.clips.length,nativeSeconds,configuredSeconds,plannedSeconds,recordedSeconds:recordedMs/1000,processingSeconds:Math.max(0,wallSeconds-hiddenMs/1000),wallSeconds,hiddenSeconds:hiddenMs/1000,sourceBytes,outputBytes,averageSourceWidth:analyzedCount?Math.round(sourceWidths/analyzedCount):null,averageSourceHeight:analyzedCount?Math.round(sourceHeights/analyzedCount):null,estimatedSourceBitrate:nativeSeconds&&sourceBytes?Math.round(sourceBytes*8/nativeSeconds):null,targetVideoBitrate:item.bitrate,encoderVideoBitrate:encoderBitrate,estimatedOutputBitrate:recordedMs&&outputBytes?Math.round(outputBytes*8000/recordedMs):null,format:mime,deviceMemoryGB:navigator.deviceMemory??null,logicalCores:navigator.hardwareConcurrency??null};
+  clearInterval(timer);cancelAnimationFrame(animation);gains.forEach(g=>{if(g){g.source.disconnect();g.gain.disconnect()}});videos.forEach(releaseVideo);pausedPreviews.forEach(({v,src})=>{if(src)v.src=src});if(recorder&&recorder.state!=='inactive')recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());if(audioContext)await audioContext.close().catch(()=>{});button.disabled=false;button.classList.remove('working');button.classList.toggle('done',success);button.removeAttribute('aria-label');button.style.removeProperty('--progress');warning.classList.add('hidden');exporting=false;update();recordExportStats(index,stats);refreshExport(index)}
 }
 initialize();requestAnimationFrame(animateAdPreviews)
 </script></html>
