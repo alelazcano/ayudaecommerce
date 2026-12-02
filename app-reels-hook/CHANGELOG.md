@@ -2,6 +2,12 @@
 
 Cronología retrospectiva ilustrativa de las funcionalidades del proyecto; las fechas representan etapas de referencia y no commits históricos.
 
+## 2026-12-02 · v2.7.2
+- Paneles visibles de ajustes visuales y configuraciones del reel, con etiqueta de ajustes opcionales.
+- Color y opacidad globales de capa translúcida, activación por clip y selección global.
+- Limpiar textos conserva el estilo; elegir un color de fondo desde Sin fondo activa la caja.
+- Número de versión al pie de página.
+
 ## 2026-12-02 · v2.7.1
 - Hasta 30 clips en Secuencia y Anuncios, con lectura secuencial de metadatos.
 - Botón Limpiar textos y CTA en cada reel, con estilo sin fondo.
