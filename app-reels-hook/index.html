@@ -1,12 +1,12 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ComienzaHoy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#202b25;font:16px system-ui,sans-serif}button,input,textarea,select{font:inherit}header{background:#fff;border-bottom:1px solid #ddd;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:22px;letter-spacing:-1px}header strong span{color:#287454}nav{display:flex;gap:14px}button{cursor:pointer;border:1px solid #d7ddd4;border-radius:9px;background:white;padding:11px 15px;color:inherit;font-weight:600}button.primary{background:#216b4e;color:white;border-color:#216b4e}button:disabled{opacity:.45;cursor:default}nav button{border:0;background:none;padding:6px;font-size:14px}main{max-width:880px;margin:28px auto;padding:0 20px}h1{font-size:30px;letter-spacing:-1px;margin:0 0 8px}h2{font-size:19px;margin:0 0 15px}p{line-height:1.5;color:#607166;margin:8px 0 20px}.card{padding:22px;background:#fff;border:1px solid #dde1da;border-radius:16px;margin-bottom:16px}.status{display:flex;justify-content:space-between;align-items:center;background:#e8f2e8;border-radius:12px;padding:17px;margin-bottom:18px}.status strong{display:block}.muted{font-size:13px;color:#647467}.dots{display:flex;gap:7px}.dot{width:14px;height:14px;border-radius:50%;background:#287454}.dot.used{background:#c5cec4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-weight:650;display:block;margin:15px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid #cdd6cb;border-radius:8px;background:#fff;color:#202b25}textarea{resize:vertical;min-height:76px}.upload{border:2px dashed #b6c8ba;padding:28px 16px;text-align:center;border-radius:12px;background:#f9fbf8}.upload input{display:none}.preview{position:relative;aspect-ratio:9/16;background:linear-gradient(140deg,#62766a,#203e31);border-radius:14px;overflow:hidden;max-width:240px;margin:auto;display:grid;place-items:center}.preview video{position:absolute;width:100%;height:100%;object-fit:cover}.hook{position:absolute;top:42%;left:8%;right:12%;text-align:center;background:white;color:#202b25;padding:10px;font-weight:750;line-height:1.25;border-radius:4px}.safe{position:absolute;left:5%;right:9%;top:12%;bottom:24%;border:1px dashed #ffffff92;pointer-events:none}.caption{font-size:14px;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{font-size:12px;background:#edf0e9;border-radius:20px;padding:5px 10px}.hidden{display:none!important}.foot{text-align:center;color:#68766a;font-size:12px;margin:25px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.notice{font-size:13px;background:#fff4dc;padding:12px;border-radius:8px;margin:12px 0}.success{color:#216b4e;font-weight:700}.intro{max-width:600px}@media(max-width:600px){header{padding:13px 15px}nav{gap:3px}nav button{font-size:12px}main{margin:20px auto;padding:0 12px}.grid{grid-template-columns:1fr}.card{padding:16px}h1{font-size:26px}.preview{max-width:210px}}
-.mode{text-align:left;padding:15px}.selected{border-color:#216b4e;background:#e8f2e8;color:#216b4e}.cliprow{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:10px 0}.cliprow video{height:50px;width:36px;object-fit:cover;border-radius:5px;background:#ddd}.cliprow span{flex:1;font-size:13px}.clipbuttons{display:flex;gap:5px;flex-wrap:wrap}.clipbuttons button{padding:7px 10px}.clipbuttons button[hidden]{display:none}.export-actions{display:grid;gap:10px;margin-top:14px}.export-button{width:100%;min-height:48px;position:relative;isolation:isolate;overflow:hidden}.export-button.working{opacity:1;background:#dbe8de;color:#15392a;border-color:#216b4e;cursor:wait}.export-button.working::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--progress,0%);background:#72bd94;z-index:-1;transition:width .2s linear}.export-button.done{animation:export-ready 1.4s ease-out 2}.export-warning{margin:10px 0 0;background:#fff4dc;border-radius:8px;padding:10px;font-size:13px;color:#72531e}.clip-transition{margin:14px 0 18px;padding:9px 12px;border-left:3px solid #9cbda9;background:#f3f8f3;border-radius:8px}.clip-transition label{margin:0 0 6px;font-size:13px}.copy-duration{margin:8px 0 0;font-size:13px;padding:7px 10px}@keyframes export-ready{0%,100%{box-shadow:0 0 0 0 #216b4e00}50%{box-shadow:0 0 0 5px #216b4e40}}@keyframes hook-heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}@keyframes hook-fade{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.export-button.done{animation:none}.export-button.working::before{transition:none}}.cta-overlay{position:absolute;left:8%;right:12%;text-align:center;color:#fff;font-weight:700;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 5px #000;pointer-events:none;transform-origin:center}.cta-settings{margin-top:12px;background:#f3f8f3;padding:12px;border-radius:9px}.cta-settings .checkline{display:flex;align-items:center;gap:8px;margin:0}.checkline input{width:auto;accent-color:#216b4e}.session-note{margin:12px 0 0;font-size:12px;color:#647467}.cta-overlay.hidden{display:none!important}@keyframes cta-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes cta-descend{from{transform:translateY(0)}to{transform:translateY(8px)}}.format-grid{grid-template-columns:repeat(3,1fr)}.beta{font-size:10px;font-weight:600;background:#f3e5b9;color:#785b11;border-radius:5px;padding:2px 5px;margin-left:5px}.ad-tint{position:absolute;inset:0;pointer-events:none}.ad-progress{position:absolute;bottom:0;left:0;right:0;height:5px;background:#0005;pointer-events:none}.ad-progress span{display:block;height:100%;background:#fff;width:0}.ad-controls{background:#f3f8f3;border-radius:8px;padding:10px;margin:10px 0}.ad-controls label{font-size:13px;margin:8px 0 5px}@media(max-width:600px){.format-grid{grid-template-columns:1fr}}</style>
+.mode{text-align:left;padding:15px}.selected{border-color:#216b4e;background:#e8f2e8;color:#216b4e}.cliprow{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:10px 0}.cliprow video{height:50px;width:36px;object-fit:cover;border-radius:5px;background:#ddd}.cliprow span{flex:1;font-size:13px}.clipbuttons{display:flex;gap:5px;flex-wrap:wrap}.clipbuttons button{padding:7px 10px}.clipbuttons button[hidden]{display:none}.export-actions{display:grid;gap:10px;margin-top:14px}.export-button{width:100%;min-height:48px;position:relative;isolation:isolate;overflow:hidden}.export-button.working{opacity:1;background:#dbe8de;color:#15392a;border-color:#216b4e;cursor:wait}.export-button.working::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--progress,0%);background:#72bd94;z-index:-1;transition:width .2s linear}.export-button.done{animation:export-ready 1.4s ease-out 2}.export-warning{margin:10px 0 0;background:#fff4dc;border-radius:8px;padding:10px;font-size:13px;color:#72531e}.clip-transition{margin:14px 0 18px;padding:9px 12px;border-left:3px solid #9cbda9;background:#f3f8f3;border-radius:8px}.clip-transition label{margin:0 0 6px;font-size:13px}.copy-duration{margin:8px 0 0;font-size:13px;padding:7px 10px}@keyframes export-ready{0%,100%{box-shadow:0 0 0 0 #216b4e00}50%{box-shadow:0 0 0 5px #216b4e40}}@keyframes hook-heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}@keyframes hook-fade{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.export-button.done{animation:none}.export-button.working::before{transition:none}}.cta-overlay{position:absolute;left:8%;right:12%;text-align:center;color:#fff;font-weight:700;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 5px #000;pointer-events:none;transform-origin:center}.cta-settings{margin-top:12px;background:#f3f8f3;padding:12px;border-radius:9px}.cta-settings .checkline{display:flex;align-items:center;gap:8px;margin:0}.checkline input{width:auto;accent-color:#216b4e}.session-note{margin:12px 0 0;font-size:12px;color:#647467}.cta-overlay.hidden{display:none!important}@keyframes cta-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes cta-descend{from{transform:translateY(0)}to{transform:translateY(8px)}}.format-grid{grid-template-columns:repeat(3,1fr)}.beta{font-size:10px;font-weight:600;background:#f3e5b9;color:#785b11;border-radius:5px;padding:2px 5px;margin-left:5px}.ad-tint{position:absolute;inset:0;pointer-events:none}.ad-progress{position:absolute;bottom:0;left:0;right:0;height:5px;background:#0005;pointer-events:none}.ad-progress span{display:block;height:100%;background:#fff;width:0}.ad-controls{background:#f3f8f3;border-radius:8px;padding:10px;margin:10px 0}.ad-controls label{font-size:13px;margin:8px 0 5px}@media(max-width:600px){.format-grid{grid-template-columns:1fr}}.editor-grid{align-items:start}.sticky-preview{position:sticky;top:16px;align-self:start}.sticky-preview .preview{max-width:min(240px,calc((100vh - 145px)*9/16))}.draft-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}.draft-status{font-size:12px;color:#647467;margin:8px 0}.copy-duration{display:block;margin:8px 0 12px}@media(max-width:600px){.editor-grid{display:block}.sticky-preview{top:0;z-index:5;background:white;padding:8px 0;box-shadow:0 3px 8px #0001}.sticky-preview .preview{max-width:min(160px,calc(32vh*9/16))}.sticky-preview p{margin:4px 0}.sticky-preview .clipbuttons{justify-content:center}}</style>
 <header><strong>Comienza<span>Hoy</span></strong><nav><button onclick="show('home')">Hoy</button><button onclick="show('history')">Historial</button><button onclick="show('profile')">Mi perfil</button></nav></header>
 <main>
 <section id="home"><div class="intro"><h1>Tu reel de hoy</h1><p>Un video de tu día. Un paso más hacia el hábito de publicar.</p></div><div class="status"><div><strong id="creditText">2 de 2 créditos disponibles</strong><span class="muted">Se renuevan a las 00:00 · No acumulables</span></div><div class="dots" id="dots"></div></div>
-<div class="card" id="compose"><h2>1. Elegí el formato</h2><div class="grid format-grid"><button class="mode selected" id="single" onclick="setMode('single')">B-roll<br><span class="muted">1 video · 1 frase</span></button><button class="mode" id="sequence" onclick="setMode('sequence')">Secuencia<br><span class="muted">2 a 10 clips · 1 frase por clip</span></button><button class="mode" id="ads" onclick="setMode('ads')">Anuncios <span class="beta">BETA</span><br><span class="muted">2 a 10 clips · efectos para ads</span></button></div><h2 style="margin-top:20px">2. Seleccioná el material</h2><div class="upload"><label for="file" style="margin:0;cursor:pointer">＋ Seleccionar videos</label><input id="file" type="file" accept="video/*"><p id="filename" style="margin:8px 0 0"></p></div><p id="uploadNotice" class="muted" role="status"></p><div id="fileList"></div><label for="context">¿Qué estás haciendo? <span class="muted">(opcional)</span></label><textarea id="context" placeholder="Ej. Preparando mi jornada de trabajo"></textarea><div class="actions"><button class="primary" onclick="generate(1)" id="one" disabled>Generar 1 reel</button><button onclick="generate(2)" id="two" disabled>Generar 2 reels</button></div><p class="muted" style="margin-bottom:0">Cada reel completo consume 1 crédito, en cualquiera de los formatos.</p></div>
-<div id="results"></div></section>
+<div id="draftStatus" class="draft-status" role="status"></div><div class="card" id="compose"><h2>1. Elegí el formato</h2><div class="grid format-grid"><button class="mode selected" id="single" onclick="setMode('single')">B-roll<br><span class="muted">1 video · 1 frase</span></button><button class="mode" id="sequence" onclick="setMode('sequence')">Secuencia<br><span class="muted">2 a 10 clips · 1 frase por clip</span></button><button class="mode" id="ads" onclick="setMode('ads')">Anuncios <span class="beta">BETA</span><br><span class="muted">2 a 10 clips · efectos para ads</span></button></div><h2 style="margin-top:20px">2. Seleccioná el material</h2><div class="upload"><label for="file" style="margin:0;cursor:pointer">＋ Seleccionar videos</label><input id="file" type="file" accept="video/*" disabled><p id="filename" style="margin:8px 0 0"></p></div><p id="uploadNotice" class="muted" role="status"></p><div id="fileList"></div><label for="context">¿Qué estás haciendo? <span class="muted">(opcional)</span></label><textarea id="context" placeholder="Ej. Preparando mi jornada de trabajo"></textarea><div class="actions"><button id="resumeDraft" class="primary hidden" onclick="resumeMaterial()">Volver a la edición</button><button id="discardDraft" class="hidden" onclick="newDraft()">Nuevo reel</button><button class="primary" onclick="generate(1)" id="one" disabled>Generar 1 reel</button><button onclick="generate(2)" id="two" disabled>Generar 2 reels</button></div><p class="muted" style="margin-bottom:0">Cada reel completo consume 1 crédito, en cualquiera de los formatos.</p></div>
+<div id="results" class="hidden"></div></section>
 <section id="profile" class="hidden"><h1>Mi perfil</h1><p>Estos datos personalizan tus próximos contenidos.</p><div class="card"><h2>Tu negocio</h2><label for="profileInstagram">Cuenta de Instagram</label><input id="profileInstagram" placeholder="Usuario de Instagram" disabled><p class="muted">Para solicitar un cambio, contactá a soporte.</p><label for="profileNiche">Rubro y nicho</label><input id="profileNiche"><label for="profileAudience">Público objetivo</label><input id="profileAudience"><label for="profileOffer">Oferta principal</label><textarea id="profileOffer"></textarea><label for="profileBenefits">Beneficios (3 a 5)</label><textarea id="profileBenefits"></textarea><label for="profileCta">CTA y palabras clave (3 a 5)</label><textarea id="profileCta"></textarea><label for="profileTimezone">Zona horaria</label><select id="profileTimezone"><option value="">Seleccionar</option><option value="America/Argentina/Buenos_Aires">Buenos Aires (UTC−3)</option><option value="America/Bogota">Bogotá (UTC−5)</option><option value="America/Mexico_City">Ciudad de México</option></select><button class="primary" style="margin-top:15px" onclick="saveProfile(this)">Guardar perfil</button></div></section>
 <section id="history" class="hidden"><h1>Historial</h1><p>Recuperá tus propuestas de contenido.</p><div id="historyList" class="card">Todavía no generaste contenido en esta sesión.</div><div class="notice">El historial de esta prueba se conserva durante la sesión.</div></section>
 <div class="foot">ComienzaHoy · Versión de prueba</div></main>
@@ -15,6 +15,125 @@
 <script>
 let remaining=2,items=[],files=[],mode='single',exporting=false;
 let hooks=[],profile={},history=[],apiReady=false;
+let stage='material', restoring=true, mediaWrites=0;
+const mediaFailures=new Set();
+const draftKey='ch-draft-v1';
+let sessionId,dbPromise;
+try{
+ sessionId=sessionStorage.getItem('ch-session-id')||crypto.randomUUID();
+ sessionStorage.setItem('ch-session-id',sessionId)
+}catch{sessionId=crypto.randomUUID()}
+function openDraftDB(){
+ if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+  const request=indexedDB.open('ComienzaHoyDrafts',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('media');
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error)
+ });
+ return dbPromise
+}
+async function mediaOperation(operation){
+ const db=await openDraftDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('media','readwrite'),store=tx.objectStore('media');
+  const request=operation(store);
+  tx.oncomplete=()=>resolve(request.result);
+  tx.onabort=()=>reject(tx.error||new Error('No se pudo guardar el video.'));
+  tx.onerror=()=>reject(tx.error)
+ })
+}
+function draftMessage(message){document.getElementById('draftStatus').textContent=message}
+function metadata(clip){const {url,blob,...rest}=clip;return rest}
+function saveDraft(){
+ if(restoring)return;
+ try{
+  const allExported=items.length>0&&items.every(item=>item.completedSignature===exportSignature(item));
+  sessionStorage.setItem('ch-session-data',JSON.stringify({remaining,history,day:new Date().toLocaleDateString('en-CA')}));
+  if((!files.length&&!items.length)||allExported&&stage==='review'){
+   sessionStorage.removeItem(draftKey);if(allExported)draftMessage('Exportación completa.');return
+  }
+  sessionStorage.setItem(draftKey,JSON.stringify({mode,stage,context:document.getElementById('context').value,files:files.map(metadata),items:items.map(({exported,clips,...item})=>({...item,clips:clips.map(metadata)}))}));
+  if(!mediaWrites)draftMessage([...files,...items.flatMap(item=>item.clips)].some(file=>mediaFailures.has(file.id))?'No se pudo guardar un video. Mantené esta pestaña abierta.':'Borrador guardado en esta pestaña.');
+ }catch{draftMessage('No se pudo guardar el borrador temporal.')}
+}
+async function persistMedia(file){
+ mediaWrites++;draftMessage('Guardando videos del borrador…');
+ const key=sessionId+':'+file.id;
+ try{await mediaOperation(store=>store.put(file.blob,key));mediaFailures.delete(file.id)}
+ catch{mediaFailures.add(file.id);draftMessage('No se pudo guardar un video. Mantené esta pestaña abierta.');return}
+ finally{mediaWrites--}
+ saveDraft()
+}
+async function restoreDraft(){
+ try{
+  const session=JSON.parse(sessionStorage.getItem('ch-session-data')||'null');
+  if(session){if(session.day===new Date().toLocaleDateString('en-CA'))remaining=session.remaining;history=session.history}
+  const draft=JSON.parse(sessionStorage.getItem(draftKey)||'null');
+  if(!draft){await clearMedia(sessionId);return}
+  const sources=new Map();
+  for(const clip of [...draft.files,...draft.items.flatMap(item=>item.clips)]){
+   if(sources.has(clip.id))continue;
+   const blob=await mediaOperation(store=>store.get(sessionId+':'+clip.id));
+   if(!blob)throw new Error('No se encontró un video del borrador.');
+   sources.set(clip.id,{blob,url:URL.createObjectURL(blob)})
+  }
+  const hydrate=clip=>({...clip,...sources.get(clip.id)});
+  files=draft.files.map(hydrate);items=draft.items.map(item=>({...item,clips:item.clips.map(hydrate)}));
+  mode=draft.mode;stage=draft.stage;document.getElementById('context').value=draft.context||'';
+  draftMessage('Borrador recuperado.');
+ }catch{draftMessage('No se pudo recuperar el borrador. Volvé a seleccionar los videos.')}
+}
+function activateGuard(){
+ if(!window.history.state?.chDraftGuard)window.history.pushState({chDraftGuard:true},'',location.href)
+}
+function hasDraft(){return files.length>0||items.length>0}
+window.addEventListener('popstate',()=>{
+ if(hasDraft()||exporting){activateGuard();draftMessage('Usá Editar material para regresar sin perder el borrador.')}
+});
+window.addEventListener('beforeunload',event=>{
+ if(exporting||mediaWrites||[...files,...items.flatMap(item=>item.clips)].some(file=>mediaFailures.has(file.id))){event.preventDefault();event.returnValue=''}
+});
+function setStage(next){
+ stage=next;
+ document.getElementById('compose').classList.toggle('hidden',stage==='review');
+ document.getElementById('results').classList.toggle('hidden',stage!=='review');
+ if(stage==='material')document.querySelectorAll('#results video').forEach(v=>v.pause());
+ update();saveDraft();
+ if(hasDraft())activateGuard()
+}
+function editMaterial(){
+ if(exporting)return;
+ setStage('material');renderFiles();document.getElementById('compose').scrollIntoView({behavior:'smooth'})
+}
+function reconcileClips(item){
+ const previous=new Map(item.clips.map(clip=>[clip.id,clip]));
+ const selected=item.clips[item.active]?.id;
+ const template=hooks.find(h=>h.id===item.hookId)||hooks[0];
+ item.clips=files.map((file,j)=>previous.get(file.id)||{...file,hook:mode==='single'?template.hook:j===files.length-1?template.sequence.at(-1):template.sequence[j]});
+ item.mode=mode;item.active=Math.max(0,item.clips.findIndex(clip=>clip.id===selected));
+}
+function resumeMaterial(){
+ if(exporting||files.length<(mode==='single'?1:2))return;
+ items.forEach(reconcileClips);
+ setStage('review');render();saveDraft();document.getElementById('results').scrollIntoView({behavior:'smooth'})
+}
+async function clearMedia(id){
+ try{await mediaOperation(store=>store.delete(IDBKeyRange.bound(id+':',id+':\uffff')))}catch{}
+}
+async function newDraft(){
+ if(exporting)return;
+ if(hasDraft()&&!confirm('¿Iniciar un nuevo reel? Se eliminará el borrador actual.'))return;
+ const oldSession=sessionId;sessionId=crypto.randomUUID();
+ try{sessionStorage.setItem('ch-session-id',sessionId)}catch{}
+ const oldFiles=new Map([...files,...items.flatMap(item=>item.clips)].map(file=>[file.id,file]));
+ oldFiles.forEach(file=>URL.revokeObjectURL(file.url));
+ items.forEach(item=>{if(item.exported)URL.revokeObjectURL(item.exported.url)});
+ files=[];items=[];mode='single';document.getElementById('context').value='';
+ document.getElementById('results').replaceChildren();
+ setStage('material');renderFiles();draftMessage('');
+ await clearMedia(oldSession)
+}
+document.getElementById('context').addEventListener('input',saveDraft);
 async function initialize(){
  try{
   const [hookData,profileData,historyData]=await Promise.all([
@@ -26,7 +145,7 @@ async function initialize(){
  }catch(error){
   document.getElementById('uploadNotice').textContent='No se pudieron cargar los datos de prueba. Abrí la aplicación desde un servidor HTTP.';
  }
- renderFiles()
+ await restoreDraft();restoring=false;document.getElementById('file').disabled=false;renderFiles();if(items.length){render();setStage(stage)}else setStage('material');renderHistory()
 }
 const profileFields={instagram:'profileInstagram',niche:'profileNiche',audience:'profileAudience',offer:'profileOffer',benefits:'profileBenefits',ctas:'profileCta',timezone:'profileTimezone'};
 function loadProfile(){
@@ -63,7 +182,8 @@ document.getElementById('file').onchange=e=>{
  const limit=mode==='single'?1:10;
  if(mode==='single')files=[];
  const slots=limit-files.length;
- files.push(...incoming.slice(0,slots).map(f=>({name:f.name,url:URL.createObjectURL(f)})));
+ const added=incoming.slice(0,slots).map(f=>({id:crypto.randomUUID(),name:f.name,url:URL.createObjectURL(f),blob:f}));
+ files.push(...added);added.forEach(persistMedia);
  document.getElementById('uploadNotice').textContent=incoming.length>slots?'Se alcanzó el máximo de '+limit+' videos.':'';
  e.target.value='';renderFiles()
 };
@@ -84,26 +204,32 @@ function renderFiles(){
   if(mode==='single')buttons.children[0].hidden=buttons.children[1].hidden=true;
   row.append(v,label,buttons);return row
  }));
- update()
+ update();saveDraft();if(hasDraft())activateGuard()
 }
 function update(){
  document.getElementById('creditText').textContent=remaining+' de 2 créditos disponibles';
  document.getElementById('dots').innerHTML=[0,1].map(i=>'<span class="dot '+(i>=remaining?'used':'')+'"></span>').join('');
  const ready=apiReady&&files.length>=(mode==='single'?1:2);
+ const editing=items.length>0;
+ document.getElementById('resumeDraft').classList.toggle('hidden',!editing);
+ document.getElementById('resumeDraft').disabled=!ready||exporting;
+ document.getElementById('discardDraft').classList.toggle('hidden',!hasDraft());
+ document.getElementById('one').classList.toggle('hidden',editing);
+ document.getElementById('two').classList.toggle('hidden',editing);
  document.getElementById('one').disabled=remaining<1||!ready||exporting;
  document.getElementById('two').disabled=remaining<2||!ready||exporting
 }
 function generate(n){
- if(!apiReady||n>remaining||files.length<(mode==='single'?1:2)||exporting)return;
+ if(items.length||!apiReady||n>remaining||files.length<(mode==='single'?1:2)||exporting)return;
  for(let i=0;i<n;i++){
   const t=hooks[items.length%hooks.length];
   const clips=files.map((f,j)=>({...f,hook:mode==='single'?t.hook:t.sequence[j]}));
   if(mode!=='single')clips[clips.length-1].hook=t.sequence[t.sequence.length-1];
-  items.push({clips,mode,caption:t.caption+'\n\nComentá '+t.keyword+' y te comparto la información.',position:42,size:16,color:'#ffffff',textColor:'#202b25',font:'modern',effect:'box',transition:'cut',transitionDuration:0.65,textEntrance:'none',bitrate:12000000,ctaEnabled:false,ctaMode:'arrow',ctaText:'Leé la descripción',ctaMotion:'none',audio:false,active:0,progressMode:'none'});remaining--;
+  items.push({clips,mode,hookId:t.id,caption:t.caption+'\n\nComentá '+t.keyword+' y te comparto la información.',position:42,size:16,color:'#ffffff',textColor:'#202b25',font:'modern',effect:'box',transition:'cut',transitionDuration:0.65,textEntrance:'none',bitrate:12000000,ctaEnabled:false,ctaMode:'arrow',ctaText:'Leé la descripción',ctaMotion:'none',audio:false,active:0,progressMode:'none'});remaining--;
   history.push({hookId:t.id,hook:clips[0].hook,clipCount:clips.length,createdAt:new Date().toISOString()})
  }
  ComienzaHoyAPI.put('history',history);renderHistory();
- update();render();document.getElementById('results').scrollIntoView({behavior:'smooth'})
+ setStage('review');render();saveDraft();document.getElementById('results').scrollIntoView({behavior:'smooth'})
 }
 function selectClip(i,j){
  if(exporting)return;
@@ -152,7 +278,7 @@ function setCTA(i,key,value){
  updateCTA(i)
 }
 function exportSignature(item){
- return JSON.stringify({clips:item.clips.map(({url,hook,duration,transition,zoom,rate,tint,tintOpacity})=>({url,hook,duration,transition,zoom,rate,tint,tintOpacity})),progressMode:item.progressMode,caption:item.caption,position:item.position,size:item.size,color:item.color,textColor:item.textColor,font:item.font,effect:item.effect,transition:item.transition,transitionDuration:item.transitionDuration,textEntrance:item.textEntrance,bitrate:item.bitrate,audio:item.audio,ctaEnabled:item.ctaEnabled,ctaMode:item.ctaMode,ctaText:item.ctaText,ctaMotion:item.ctaMotion})
+ return JSON.stringify({mode:item.mode,clips:item.clips.map(({id,url,hook,duration,transition,zoom,rate,tint,tintOpacity})=>({source:id||url,hook,duration,transition,zoom,rate,tint,tintOpacity})),progressMode:item.progressMode,caption:item.caption,position:item.position,size:item.size,color:item.color,textColor:item.textColor,font:item.font,effect:item.effect,transition:item.transition,transitionDuration:item.transitionDuration,textEntrance:item.textEntrance,bitrate:item.bitrate,audio:item.audio,ctaEnabled:item.ctaEnabled,ctaMode:item.ctaMode,ctaText:item.ctaText,ctaMotion:item.ctaMotion})
 }
 function clipRate(item,clip){return item.mode==='ads'?Number(clip.rate)||1:1}
 function zoomFactor(effect,fraction){
@@ -189,7 +315,7 @@ function updateAdPreview(i){
  bar.firstElementChild.style.width=(100*progressFraction(item.progressMode,(elapsed+video.currentTime/clipRate(item,clip))/total))+'%'
 }
 function animateAdPreviews(){
- if(!exporting&&!document.getElementById('home').classList.contains('hidden'))items.forEach((item,i)=>{if(item.mode==='ads')updateAdPreview(i)});
+ if(stage==='review'&&!exporting&&!document.getElementById('home').classList.contains('hidden'))items.forEach((item,i)=>{if(item.mode==='ads')updateAdPreview(i)});
  requestAnimationFrame(animateAdPreviews)
 }
 function setAdClip(i,j,key,value){
@@ -206,10 +332,11 @@ function refreshExport(i){
  const item=items[i],button=document.getElementById('exportButton'+i),status=document.getElementById('exportStatus'+i);
  if(!button||exporting)return;
  const ready=item.exported&&item.exported.signature===exportSignature(item);
- button.textContent=ready?'Descargar reel':item.exported?'Exportar nuevamente':'Exportar reel';
+ button.textContent=ready?'Descargar reel':item.exported||item.completedSignature?'Exportar nuevamente':'Exportar reel';
  if(!ready)button.classList.remove('done');
  if(ready)status.textContent=item.exported.summary;
- else if(item.exported)status.textContent='Hay cambios pendientes de exportación.'
+ else if(item.completedSignature===exportSignature(item))status.textContent='Ya exportado en esta sesión.';
+ else if(item.exported||item.completedSignature)status.textContent='Hay cambios pendientes de exportación.'
 }
 function handleExport(i,button){
  const item=items[i];
@@ -236,7 +363,7 @@ function copyDurations(i){
   if(field.max!==''&&max<1){delete clip.duration;field.value='';return}
   clip.duration=field.max!==''?Math.min(source,max):source;
   field.value=clip.duration
- })
+ });saveDraft()
 }
 function transitionType(item,j){
  const choice=item.clips[j].transition;
@@ -250,7 +377,7 @@ function ease(progress){
  return window.gsap?window.gsap.parseEase('sine.inOut')(p):p*p*(3-2*p)
 }
 function render(){
- document.getElementById('results').innerHTML='<h2>3. Revisá tus reels</h2>'+items.map((x,i)=>`<div class="card"><div class="row"><h2>Reel ${i+1}</h2><span class="tag">${x.mode==='single'?'B-roll':(x.mode==='ads'?'Anuncios · ':'Secuencia · ')+x.clips.length+' clips'}</span></div><div class="grid"><div><div class="preview"><video id="video${i}" muted autoplay loop playsinline></video><div id="tint${i}" class="ad-tint"></div><div class="safe"></div><div id="hook${i}" class="hook"></div><div id="cta${i}" class="cta-overlay hidden"></div><div id="adProgress${i}" class="ad-progress hidden"><span></span></div></div><p class="muted" style="text-align:center">Vista previa 9:16 · Zona segura</p><div id="clipnav${i}" class="clipbuttons"></div></div><div><div id="edits${i}"></div><details><summary style="margin-top:12px;cursor:pointer">Ajustes visuales del reel</summary><label>Posición</label><input type="range" min="15" max="60" value="${x.position}" oninput="items[${i}].position=Number(this.value);document.getElementById('hook${i}').style.top=this.value+'%';updateCTA(${i})"><label>Tamaño</label><input type="range" min="12" max="26" value="${x.size}" oninput="items[${i}].size=Number(this.value);document.getElementById('hook${i}').style.fontSize=this.value+'px';updateCTA(${i})"><label>Tipografía</label><select onchange="setStyle(${i},'font',this.value)"><option value="modern" ${x.font==='modern'?'selected':''}>Moderna · Arial</option><option value="classic" ${x.font==='classic'?'selected':''}>Clásica · Georgia</option><option value="mono" ${x.font==='mono'?'selected':''}>Monoespaciada · Courier</option></select><label>Estilo del texto</label><select onchange="setStyle(${i},'effect',this.value)"><option value="box" ${x.effect==='box'?'selected':''}>Caja de color</option><option value="plain" ${x.effect==='plain'?'selected':''}>Sin fondo</option><option value="outline" ${x.effect==='outline'?'selected':''}>Contorno</option><option value="shadow" ${x.effect==='shadow'?'selected':''}>Sombra difuminada</option></select><label>Color de letra</label><input type="color" value="${x.textColor}" oninput="setStyle(${i},'textColor',this.value)"><label>Color de caja / contorno</label><input type="color" value="${x.color}" oninput="setStyle(${i},'color',this.value)"></details>${x.mode==='ads'?`<label>Barra de progreso del anuncio</label><select onchange="items[${i}].progressMode=this.value;updateAdPreview(${i});refreshExport(${i})"><option value="none" ${x.progressMode==='none'?'selected':''}>Sin barra</option><option value="real" ${x.progressMode==='real'?'selected':''}>Realista</option><option value="retention" ${x.progressMode==='retention'?'selected':''}>De retención</option></select>`:''}<label>Calidad de exportación</label><select onchange="items[${i}].bitrate=Number(this.value)"><option value="8000000" ${x.bitrate===8000000?'selected':''}>Estándar · 8 Mbps</option><option value="12000000" ${x.bitrate===12000000?'selected':''}>Alta · 12 Mbps (recomendada)</option><option value="20000000" ${x.bitrate===20000000?'selected':''}>Máxima · 20 Mbps</option></select><label>Audio original</label><select onchange="setStyle(${i},'audio',this.value==='keep')"><option value="mute" ${!x.audio?'selected':''}>Silenciar</option><option value="keep" ${x.audio?'selected':''}>Conservar</option></select>${x.clips.length>1?`<label>Transición general</label><select onchange="items[${i}].transition=this.value">${transitionOptions(x.transition)}</select><label>Duración de transición (segundos)</label><select onchange="items[${i}].transitionDuration=Number(this.value)"><option value="0.4" ${x.transitionDuration===0.4?'selected':''}>0,4 s</option><option value="0.65" ${x.transitionDuration===0.65?'selected':''}>0,65 s · suave</option><option value="1" ${x.transitionDuration===1?'selected':''}>1 s · lenta</option></select>`:''}<label>Entrada del texto</label><select onchange="setEntrance(${i},this.value)"><option value="none" ${x.textEntrance==='none'?'selected':''}>Sin animación</option><option value="fade" ${x.textEntrance==='fade'?'selected':''}>Aparición suave</option><option value="pulse" ${x.textEntrance==='pulse'?'selected':''}>Latido sutil</option></select><label>Descripción del reel completo</label><textarea id="cap${i}" style="min-height:145px" oninput="items[${i}].caption=this.value"></textarea><div class="export-actions"><button onclick="copy(${i},this)">Copiar descripción</button><button id="exportButton${i}" class="primary export-button" onclick="handleExport(${i},this)">Exportar reel</button></div><div id="exportWarning${i}" class="export-warning hidden">No cambies de pestaña ni cierres esta ventana durante la exportación.</div><p id="exportStatus${i}" class="muted" role="status"></p><p class="session-note">Podés corregir los textos y ajustes y volver a exportar. Si cerrás esta ventana, tendrás que cargar los videos y comenzar de nuevo.</p></div></div></div>`).join('');
+ document.getElementById('results').innerHTML='<div class="draft-tools"><button onclick="editMaterial()">← Editar material</button><button onclick="newDraft()">Nuevo reel</button></div><h2>3. Revisá tus reels</h2>'+items.map((x,i)=>`<div class="card"><div class="row"><h2>Reel ${i+1}</h2><span class="tag">${x.mode==='single'?'B-roll':(x.mode==='ads'?'Anuncios · ':'Secuencia · ')+x.clips.length+' clips'}</span></div><div class="grid editor-grid"><div class="sticky-preview"><div class="preview"><video id="video${i}" muted autoplay loop playsinline></video><div id="tint${i}" class="ad-tint"></div><div class="safe"></div><div id="hook${i}" class="hook"></div><div id="cta${i}" class="cta-overlay hidden"></div><div id="adProgress${i}" class="ad-progress hidden"><span></span></div></div><p class="muted" style="text-align:center">Vista previa 9:16 · Zona segura</p><div id="clipnav${i}" class="clipbuttons"></div></div><div><details open><summary style="margin-top:12px;cursor:pointer">Ajustes visuales del reel</summary><label>Posición</label><input type="range" min="15" max="60" value="${x.position}" oninput="items[${i}].position=Number(this.value);document.getElementById('hook${i}').style.top=this.value+'%';updateCTA(${i})"><label>Tamaño</label><input type="range" min="12" max="26" value="${x.size}" oninput="items[${i}].size=Number(this.value);document.getElementById('hook${i}').style.fontSize=this.value+'px';updateCTA(${i})"><label>Tipografía</label><select onchange="setStyle(${i},'font',this.value)"><option value="modern" ${x.font==='modern'?'selected':''}>Moderna · Arial</option><option value="classic" ${x.font==='classic'?'selected':''}>Clásica · Georgia</option><option value="mono" ${x.font==='mono'?'selected':''}>Monoespaciada · Courier</option></select><label>Estilo del texto</label><select onchange="setStyle(${i},'effect',this.value)"><option value="box" ${x.effect==='box'?'selected':''}>Caja de color</option><option value="plain" ${x.effect==='plain'?'selected':''}>Sin fondo</option><option value="outline" ${x.effect==='outline'?'selected':''}>Contorno</option><option value="shadow" ${x.effect==='shadow'?'selected':''}>Sombra difuminada</option></select><label>Color de letra</label><input type="color" value="${x.textColor}" oninput="setStyle(${i},'textColor',this.value)"><label>Color de caja / contorno</label><input type="color" value="${x.color}" oninput="setStyle(${i},'color',this.value)"></details><div id="edits${i}"></div>${x.mode==='ads'?`<label>Barra de progreso del anuncio</label><select onchange="items[${i}].progressMode=this.value;updateAdPreview(${i});refreshExport(${i})"><option value="none" ${x.progressMode==='none'?'selected':''}>Sin barra</option><option value="real" ${x.progressMode==='real'?'selected':''}>Realista</option><option value="retention" ${x.progressMode==='retention'?'selected':''}>De retención</option></select>`:''}<label>Calidad de exportación</label><select onchange="items[${i}].bitrate=Number(this.value)"><option value="8000000" ${x.bitrate===8000000?'selected':''}>Estándar · 8 Mbps</option><option value="12000000" ${x.bitrate===12000000?'selected':''}>Alta · 12 Mbps (recomendada)</option><option value="20000000" ${x.bitrate===20000000?'selected':''}>Máxima · 20 Mbps</option></select><label>Audio original</label><select onchange="setStyle(${i},'audio',this.value==='keep')"><option value="mute" ${!x.audio?'selected':''}>Silenciar</option><option value="keep" ${x.audio?'selected':''}>Conservar</option></select>${x.clips.length>1?`<label>Transición general</label><select onchange="items[${i}].transition=this.value">${transitionOptions(x.transition)}</select><label>Duración de transición (segundos)</label><select onchange="items[${i}].transitionDuration=Number(this.value)"><option value="0.4" ${x.transitionDuration===0.4?'selected':''}>0,4 s</option><option value="0.65" ${x.transitionDuration===0.65?'selected':''}>0,65 s · suave</option><option value="1" ${x.transitionDuration===1?'selected':''}>1 s · lenta</option></select>`:''}<label>Entrada del texto</label><select onchange="setEntrance(${i},this.value)"><option value="none" ${x.textEntrance==='none'?'selected':''}>Sin animación</option><option value="fade" ${x.textEntrance==='fade'?'selected':''}>Aparición suave</option><option value="pulse" ${x.textEntrance==='pulse'?'selected':''}>Latido sutil</option></select><label>Descripción del reel completo</label><textarea id="cap${i}" style="min-height:145px" oninput="items[${i}].caption=this.value"></textarea><div class="export-actions"><button onclick="copy(${i},this)">Copiar descripción</button><button id="exportButton${i}" class="primary export-button" onclick="handleExport(${i},this)">Exportar reel</button></div><div id="exportWarning${i}" class="export-warning hidden">No cambies de pestaña ni cierres esta ventana durante la exportación.</div><p id="exportStatus${i}" class="muted" role="status"></p><p class="session-note">Podés corregir los textos y ajustes y volver a exportar. El borrador se conserva temporalmente en esta pestaña.</p></div></div></div>`).join('');
  items.forEach((x,i)=>{
   const hook=document.getElementById('hook'+i);
   applyStyle(i);
@@ -261,10 +388,15 @@ function render(){
    const duration=document.createElement('input');duration.type='number';duration.id='duration-'+i+'-'+j;duration.min='1';duration.step='1';duration.inputMode='numeric';duration.placeholder='Duración original';duration.value=clip.duration??'';
    const hint=document.createElement('small');hint.className='muted';hint.textContent='Recorte desde el inicio.';
    const metadata=document.createElement('video');metadata.preload='metadata';metadata.src=clip.url;
-   metadata.onloadedmetadata=()=>{if(Number.isFinite(metadata.duration)){clip.sourceDuration=metadata.duration;duration.max=Math.floor(metadata.duration);if(clip.duration&&clip.duration>Number(duration.max)){if(Number(duration.max)<1){delete clip.duration;duration.value=''}else{clip.duration=Number(duration.max);duration.value=clip.duration}}duration.placeholder=metadata.duration.toFixed(1);hint.textContent='Original: '+metadata.duration.toFixed(1)+' s · recorte desde el inicio.' }updateAdPreview(i);releaseVideo(metadata)};metadata.onerror=()=>releaseVideo(metadata);
-   duration.onchange=()=>{if(duration.value===''){delete clip.duration;return}const value=Number(duration.value);if(!Number.isInteger(value)||value<1){duration.value=clip.duration??'';return}const max=duration.max===''?value:Number(duration.max);if(max<1){delete clip.duration;duration.value='';return}clip.duration=Math.min(value,max);duration.value=clip.duration;updateCTA(i)};
+   metadata.onloadedmetadata=()=>{if(Number.isFinite(metadata.duration)){clip.sourceDuration=metadata.duration;duration.max=Math.floor(metadata.duration);if(clip.duration&&clip.duration>Number(duration.max)){if(Number(duration.max)<1){delete clip.duration;duration.value=''}else{clip.duration=Number(duration.max);duration.value=clip.duration}}duration.placeholder=metadata.duration.toFixed(1);hint.textContent='Original: '+metadata.duration.toFixed(1)+' s · recorte desde el inicio.' }if(document.getElementById('video'+i)){updateAdPreview(i);saveDraft()}releaseVideo(metadata)};metadata.onerror=()=>releaseVideo(metadata);
+   duration.onfocus=()=>{if(x.active!==j)selectClip(i,j)};duration.onchange=()=>{if(duration.value===''){delete clip.duration;return}const value=Number(duration.value);if(!Number.isInteger(value)||value<1){duration.value=clip.duration??'';return}const max=duration.max===''?value:Number(duration.max);if(max<1){delete clip.duration;duration.value='';return}clip.duration=Math.min(value,max);duration.value=clip.duration;updateCTA(i)};
    const edits=document.getElementById('edits'+i);
    edits.append(label,area,durationLabel,duration,hint);
+   if(j===0&&x.clips.length>1){
+    const copy=document.createElement('button');copy.type='button';copy.className='copy-duration';copy.textContent='Copiar duración en todos los clips';
+    copy.onclick=()=>{if(!Number.isInteger(clip.duration)||clip.duration<1){duration.focus();return}copyDurations(i)};
+    edits.append(copy)
+   }
    if(x.mode==='ads'){
     const controls=document.createElement('div');controls.className='ad-controls';
     controls.innerHTML=`<label>Zoom del clip</label><select onchange="setAdClip(${i},${j},'zoom',this.value)"><option value="none">Sin zoom</option><option value="progressive">Progresivo</option><option value="impact">De impacto</option></select><label>Velocidad de reproducción</label><select onchange="setAdClip(${i},${j},'rate',Number(this.value))">${[0.8,0.9,1,1.15,1.2,1.5,2].map(rate=>'<option value="'+rate+'">'+rate.toFixed(rate===1.2?2:rate===1.15?2:1).replace('.',',')+'×</option>').join('')}</select><label>Color de capa</label><input type="color" value="${clip.tint||'#000000'}" oninput="setAdClip(${i},${j},'tint',this.value)"><label>Opacidad de capa · <span>${clip.tintOpacity||0}%</span></label><input type="range" min="0" max="100" value="${clip.tintOpacity||0}" oninput="this.previousElementSibling.lastElementChild.textContent=this.value+'%';setAdClip(${i},${j},'tintOpacity',Number(this.value))">`;
@@ -272,11 +404,6 @@ function render(){
     controls.querySelectorAll('select')[1].value=clip.rate||1;
     controls.addEventListener('focusin',()=>{if(x.active!==j)selectClip(i,j)});
     edits.append(controls)
-   }
-   if(j===0&&x.clips.length>1){
-    const copy=document.createElement('button');copy.type='button';copy.className='copy-duration';copy.textContent='Copiar duración en todos los clips';
-    copy.onclick=()=>{if(!Number.isInteger(clip.duration)||clip.duration<1){duration.focus();return}copyDurations(i)};
-    edits.append(document.createElement('br'),copy)
    }
    if(j===x.clips.length-1){
     const settings=document.createElement('div');settings.className='cta-settings';
@@ -297,9 +424,9 @@ function render(){
  renderHistory()
 }
 async function copy(i,b){try{await navigator.clipboard.writeText(items[i].caption);b.textContent='Copiado ✓'}catch{document.getElementById('cap'+i).select()}}
-document.getElementById('results').addEventListener('input',()=>items.forEach((_,i)=>refreshExport(i)));
-document.getElementById('results').addEventListener('change',()=>items.forEach((_,i)=>refreshExport(i)));
-document.getElementById('results').addEventListener('click',()=>items.forEach((_,i)=>refreshExport(i)));
+document.getElementById('results').addEventListener('input',()=>{items.forEach((_,i)=>refreshExport(i));saveDraft()});
+document.getElementById('results').addEventListener('change',()=>{items.forEach((_,i)=>refreshExport(i));saveDraft()});
+document.getElementById('results').addEventListener('click',()=>{items.forEach((_,i)=>refreshExport(i));saveDraft()});
 function releaseVideo(v){if(!v)return;v.pause();v.removeAttribute('src');v.load()}
 async function loadVideo(url,metadataOnly=false){
  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload=metadataOnly?'metadata':'auto';
@@ -370,7 +497,7 @@ async function exportReel(index,button){
    const ctx=layer.getContext('2d');
    ctx.fillStyle='#000';ctx.fillRect(0,0,1080,1920);const crop=Math.max(1080/v.videoWidth,1920/v.videoHeight),zoom=item.mode==='ads'?zoomFactor(clip.zoom,time/clipDuration):1,w=v.videoWidth*crop*zoom,h=v.videoHeight*crop*zoom;
    ctx.drawImage(v,(1080-w)/2,(1920-h)/2,w,h);
-   if(item.mode==='ads'&&clip.tintOpacity){ctx.save();ctx.globalAlpha=clip.tintOpacity/100;ctx.fillStyle=clip.tint||'#000000';ctx.fillRect(0,0,1080,1920);ctx.restore()} 
+   if(item.mode==='ads'&&clip.tintOpacity){ctx.save();ctx.globalAlpha=clip.tintOpacity/100;ctx.fillStyle=clip.tint||'#000000';ctx.fillRect(0,0,1080,1920);ctx.restore()}
    ctx.font='700 '+fontSize+'px '+fonts[item.font];const bw=864,pad=10*scale,lh=fontSize*1.25,lines=[];
    for(const para of hook.split('\n')){let line='';for(const word of para.split(/\s+/)){const trial=line?line+' '+word:word;if(line&&ctx.measureText(trial).width>bw-2*pad){lines.push(line);line=word}else line=trial}lines.push(line)}
    const hasCTA=isLast&&item.ctaEnabled&&Boolean(item.ctaText.trim());
@@ -484,7 +611,8 @@ async function exportReel(index,button){
   const previous=items[index].exported;
   if(previous)URL.revokeObjectURL(previous.url);
   items[index].exported={url,name:'ComienzaHoy-'+(item.mode==='ads'?'anuncio':'reel')+'-'+(index+1)+'.'+ext,summary,signature:exportSignature(item)};
-  status.textContent=summary;downloadReel(items[index].exported);success=true;progress('Exportación completa',100)
+  items[index].completedSignature=items[index].exported.signature;
+  status.textContent=summary;downloadReel(items[index].exported);success=true;progress('Exportación completa',100);saveDraft()
  }catch(error){status.textContent=error.message}
  finally{clearTimeout(timer);cancelAnimationFrame(animation);gains.forEach(g=>{if(g){g.source.disconnect();g.gain.disconnect()}});videos.forEach(releaseVideo);pausedPreviews.forEach(({v,src})=>{if(src)v.src=src});if(recorder&&recorder.state!=='inactive')recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());if(audioContext)await audioContext.close();button.disabled=false;button.classList.remove('working');button.classList.toggle('done',success);button.removeAttribute('aria-label');button.style.removeProperty('--progress');warning.classList.add('hidden');exporting=false;update();refreshExport(index)}
 }

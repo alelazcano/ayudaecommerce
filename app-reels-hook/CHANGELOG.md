@@ -2,11 +2,18 @@
 
 Cronología retrospectiva ilustrativa de las funcionalidades del proyecto; las fechas representan etapas de referencia y no commits históricos.
 
+## 2026-12-02 · v2.7
+- Vista previa que acompaña el desplazamiento y ajustes visuales al comienzo de la edición.
+- Copia de duración junto al recorte del primer clip.
+- Edición del material sin perder los ajustes del reel ni consumir otro crédito.
+- Borrador temporal recuperable con sessionStorage e IndexedDB, navegación protegida y opción Nuevo reel.
+
 ## 2026-12-02 · v2.6
 - Nuevo formato Anuncios (beta), basado en Secuencia.
 - Zoom progresivo y de impacto por clip, velocidad 0,8× a 2× y capa de color con opacidad.
 - Barra de progreso realista o de retención sobre la duración total del anuncio.
 - Cálculo de duración, transiciones y exportación según la velocidad de cada clip.
+
 ## 2026-11-29 · v2.5
 - CTA opcional en el último clip, flecha, emojis y animación.
 - Descarga repetida sin reprocesar y detección de cambios.
