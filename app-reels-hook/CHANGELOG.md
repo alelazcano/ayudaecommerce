@@ -7,7 +7,6 @@ Cronología retrospectiva ilustrativa de las funcionalidades del proyecto; las f
 - Zoom progresivo y de impacto por clip, velocidad 0,8× a 2× y capa de color con opacidad.
 - Barra de progreso realista o de retención sobre la duración total del anuncio.
 - Cálculo de duración, transiciones y exportación según la velocidad de cada clip.
-
 ## 2026-11-29 · v2.5
 - CTA opcional en el último clip, flecha, emojis y animación.
 - Descarga repetida sin reprocesar y detección de cambios.

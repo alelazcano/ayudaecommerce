@@ -370,7 +370,7 @@ async function exportReel(index,button){
    const ctx=layer.getContext('2d');
    ctx.fillStyle='#000';ctx.fillRect(0,0,1080,1920);const crop=Math.max(1080/v.videoWidth,1920/v.videoHeight),zoom=item.mode==='ads'?zoomFactor(clip.zoom,time/clipDuration):1,w=v.videoWidth*crop*zoom,h=v.videoHeight*crop*zoom;
    ctx.drawImage(v,(1080-w)/2,(1920-h)/2,w,h);
-   if(item.mode==='ads'&&clip.tintOpacity){ctx.save();ctx.globalAlpha=clip.tintOpacity/100;ctx.fillStyle=clip.tint||'#000000';ctx.fillRect(0,0,1080,1920);ctx.restore()}
+   if(item.mode==='ads'&&clip.tintOpacity){ctx.save();ctx.globalAlpha=clip.tintOpacity/100;ctx.fillStyle=clip.tint||'#000000';ctx.fillRect(0,0,1080,1920);ctx.restore()} 
    ctx.font='700 '+fontSize+'px '+fonts[item.font];const bw=864,pad=10*scale,lh=fontSize*1.25,lines=[];
    for(const para of hook.split('\n')){let line='';for(const word of para.split(/\s+/)){const trial=line?line+' '+word:word;if(line&&ctx.measureText(trial).width>bw-2*pad){lines.push(line);line=word}else line=trial}lines.push(line)}
    const hasCTA=isLast&&item.ctaEnabled&&Boolean(item.ctaText.trim());
