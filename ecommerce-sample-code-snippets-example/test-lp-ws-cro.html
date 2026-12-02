@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Workshop CRO para Ecommerce — [Tu Nombre]</title>
+  <meta name="description" content="Workshop online 2h: diagnóstico práctico del funnel, tácticas probadas y casos reales para aumentar la tasa de conversión. Incluye checklist y grabación."/>
+  <style>
+    /* ====== Reset sencillo ====== */
+    :root{
+      --bg:#fff8f0; --accent:#f2b400; --muted:#6b6b6b; --dark:#1f2933;
+      --card:#ffffff; --glass: rgba(255,255,255,0.55);
+      --success:#16a34a;
+      --maxw:1100px;
+      --radius:12px;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#fff 0%, #fff8f0 100%);
+      color:var(--dark); -webkit-font-smoothing:antialiased; line-height:1.35;
+      padding:30px 20px;
+      display:flex; justify-content:center;
+    }
+    .wrap{max-width:var(--maxw); width:100%;}
+    header.hero{
+      display:grid; grid-template-columns: 1fr 360px; gap:28px;
+      align-items:center; margin-bottom:18px;
+    }
+    @media (max-width:880px){ header.hero{grid-template-columns:1fr; padding-bottom:8px} }
+    .badge{display:inline-block;background:var(--accent); color:#08121a; padding:8px 12px;border-radius:999px;font-weight:600}
+    h1{margin:8px 0 6px; font-size:28px}
+    p.lead{margin:0;color:var(--muted);font-size:15px}
+    .card{
+      background:var(--card); padding:18px; border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(20,20,20,0.06);
+    }
+    /* CTA panel on right */
+    .panel{
+      display:flex; flex-direction:column; gap:12px;
+      position:relative;
+    }
+    .counter{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      background:linear-gradient(180deg,#ffffff,#fffaf0); padding:12px;border-radius:10px;
+      border:1px solid rgba(0,0,0,0.03);
+    }
+    .count-num{font-weight:800; font-size:20px}
+    .small{font-size:13px;color:var(--muted)}
+    .cta-btn{
+      display:inline-block; text-decoration:none; text-align:center;
+      background:var(--dark); color:white; padding:12px 14px; border-radius:10px;
+      font-weight:700; cursor:pointer;
+    }
+    .cta-muted{background:transparent; color:var(--dark); border:1px dashed rgba(0,0,0,0.06); padding:10px; border-radius:10px}
+    /* Sections */
+    section{margin-top:18px}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    @media (max-width:880px){ .grid-3{grid-template-columns:1fr} }
+    .list{padding:12px 14px}
+    .bullet{display:flex; gap:10px; align-items:flex-start}
+    .bullet .dot{width:10px;height:10px;border-radius:999px;background:var(--accent);margin-top:6px}
+    .muted{color:var(--muted)}
+    footer{margin-top:26px;font-size:13px;color:var(--muted)}
+    /* testimonial */
+    .testi{display:flex; gap:12px; align-items:flex-start}
+    .avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#fef3d7,#fff);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--dark)}
+    /* form modal */
+    .modal{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background:rgba(10,10,10,0.35); padding:22px; z-index:60;
+    }
+    .modal.show{display:flex}
+    form.join{width:100%;max-width:600px}
+    .form-card{background:var(--card); padding:16px; border-radius:12px; box-shadow:0 12px 30px rgba(25,25,25,0.12)}
+    .row{display:flex; gap:10px}
+    .row.col{flex-direction:column}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);font-size:14px}
+    label{font-size:13px;margin-bottom:6px;display:block;color:var(--muted)}
+    .foot-note{font-size:13px;color:var(--muted);margin-top:8px}
+    .small-tag{font-size:12px;color:var(--muted);padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.02)}
+    .success{background:linear-gradient(90deg,#e6ffef,#f2fff7);border-left:4px solid var(--success);padding:12px;border-radius:8px;color:var(--success)}
+    /* subtle utilities */
+    .muted-2{color:#667085}
+    .kbd{background:#111827;color:#fff;padding:6px 8px;border-radius:6px;font-weight:700;font-size:13px}
+    a.link{color:var(--dark);text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <span class="badge">Workshop · 2h · Online</span>
+        <h1>Workshop: Tasa de Conversión para ecommerce de producto</h1>
+        <p class="lead">Optimiza tu funnel completo — explícito e implícito — y saca más ventas del tráfico que ya tenés. Casos reales (LatAm), checklist y guía práctica para pedirle a tu agencia lo que realmente funciona.</p>
+
+        <section class="card" aria-labelledby="que-incluye">
+          <h3 id="que-incluye">Qué incluye el workshop</h3>
+          <div class="list">
+            <div class="bullet"><div class="dot"></div><div><strong>Sesión en vivo (2h)</strong> + grabación disponible.</div></div>
+            <div class="bullet"><div class="dot"></div><div><strong>Mapa completo del funnel</strong> (lo que se ve y lo que no se ve).</div></div>
+            <div class="bullet"><div class="dot"></div><div><strong>Casos reales</strong> con mejoras reales: 0.7 → 1.8, 1.2 → 3.9 (sin migraciones).</div></div>
+            <div class="bullet"><div class="dot"></div><div><strong>Bonos:</strong> checklist de diagnóstico, video de 9 variables, guía IA para pedir a tu agencia.</div></div>
+            <div class="bullet"><div class="dot"></div><div><strong>Q&A</strong> para tu caso al final.</div></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="aprende">
+          <h3 id="aprende">Esto vas a aprender</h3>
+          <div style="display:grid;gap:10px">
+            <div class="bullet"><div class="dot"></div><div><strong>Diagnóstico rápido:</strong> cómo saber si tu tienda pierde ventas y por dónde empezar.</div></div>
+            <div class="bullet"><div class="dot"></div><div><strong>Tácticas concretas:</strong> UX en producto, checkout, pagos y mensajes que aumentan tickets y conversiones.</div></div>
+            <div class="bullet"><div class="dot"></div><div><strong>Cómo coordinar con tu agencia:</strong> pedidos claros (prompt+ejemplo) usando IA para evitar iteraciones.</div></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="expect">
+          <h3 id="expect">Expectativas</h3>
+          <p class="muted">No es una varita mágica. Es una sesión intensiva de diagnóstico y ejemplos replicables. Si aplicás lo aprendido y priorizás, vas a mejorar la forma en que conviertes el tráfico existente.</p>
+        </section>
+
+      </div>
+
+      <!-- Right CTA panel -->
+      <aside class="panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="small">Interesados actuales</div>
+              <div class="count-num" id="countDisplay">0</div>
+              <div class="small muted">Objetivo: <span id="targetDisplay">50</span> interesados</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small muted">Formato</div>
+              <div class="small-tag">Online · 2 horas · Grabación incluida</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button class="cta-btn" id="openFormBtn" aria-haspopup="dialog">Quiero participar</button>
+            <button class="cta-muted" id="openInfoBtn">Ver bonos & temario</button>
+          </div>
+
+          <div style="margin-top:12px" id="dateBox" aria-live="polite">
+            <!-- JS toggles this content -->
+            <div class="small muted">Fecha: <em id="dateText">A confirmar al alcanzar el cupo</em></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px">Diferencial</h4>
+          <p class="muted">10+ años en ecommerce, roles técnicos y estratégicos (programación, datos, PM, optimización). Métodos propios basados en diagnósticos y pruebas reales en LATAM.</p>
+          <div style="margin-top:8px"><a class="link" href="#aprende">Ver lo que vas a aprender →</a></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px">¿Para quién?</h4>
+          <p class="muted">Dueños de ecommerce, ecom managers, traffickers, managers de marketing y líderes de agencia que quieren resultados medibles, no teorías.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin:0 0 8px">Testimonio rápido</h4>
+          <div class="testi">
+            <div class="avatar">A</div>
+            <div>
+              <div style="font-weight:700">Dueño ecommerce · AR</div>
+              <div class="muted-2">"Con cambios en UX y checkout pasamos de 1.2% a 3.9% en 3 meses. Sin migraciones."</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Bonuses & CTA -->
+    <section class="grid-3" aria-labelledby="bonos">
+      <div class="card">
+        <h4 id="bonos">Bonos disponibles</h4>
+        <ul class="muted" style="margin-top:8px">
+          <li><strong>Checklist de Diagnóstico CRO</strong> — auditá tu tienda en 20 minutos.</li>
+          <li><strong>Video: 9 variables críticas</strong> — paso a paso para analizar lo que importa.</li>
+          <li><strong>Guía IA para agencias</strong> — prompts y estructura de pedido para ejecutar rápido.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Formato de entrega</h4>
+        <p class="muted">Sesión en vivo (Zoom) + grabación. Opcional: acceso a consultoría/diagnóstico pago posterior para implementación.</p>
+      </div>
+
+      <div class="card">
+        <h4>Opciones</h4>
+        <p class="muted">1) En vivo (listado de interesados → fecha). 2) Grabado post-evento con oferta limitada (si preferís esa táctica).</p>
+      </div>
+    </section>
+
+    <!-- detailed cases -->
+    <section class="card" style="margin-top:14px;">
+      <h3>Casos reales (resumen)</h3>
+      <div style="display:grid;gap:10px;margin-top:8px">
+        <div class="bullet"><div class="dot"></div><div><strong>Cliente A:</strong> 1.2% → 3.9% (x3.25). Cambios: optimización carrito, mensajes de confianza y propuesta de entrega.</div></div>
+        <div class="bullet"><div class="dot"></div><div><strong>Cliente B:</strong> 0.7% → 1.8%. Cambios: checkout simplificado, mejoras en pagos y copy en ficha de producto.</div></div>
+        <div class="bullet"><div class="dot"></div><div><strong>Cliente C:</strong> 1.7% → 2.8% y +80% ticket promedio. Acción: bundles, cross-sell y testing del precio psicológico.</div></div>
+      </div>
+    </section>
+
+    <!-- Footer with CTA -->
+    <footer style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div class="muted">¿Listo para asegurar tu lugar en la lista de interesados?</div>
+      <div>
+        <button class="cta-btn" id="openFormBtn2">Quiero participar</button>
+        <a class="link" href="#bonos" style="margin-left:12px">Ver bonos</a>
+      </div>
+    </footer>
+
+    <!-- Modal / Join form -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <form class="join form-card" id="joinForm" onsubmit="return false;">
+        <h3 style="margin-top:0">Reservar lugar / Unirme al grupo</h3>
+        <div class="row col">
+          <label for="name">Nombre completo</label>
+          <input id="name" name="name" required placeholder="Ej. María Pérez">
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <div style="flex:1">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="mail@dominio.com">
+          </div>
+          <div style="width:150px">
+            <label for="role">Rol</label>
+            <select id="role" name="role">
+              <option value="dueño">Dueño ecommerce</option>
+              <option value="ecom_manager">Ecom manager</option>
+              <option value="traffic">Trafficker/paid</option>
+              <option value="agency">Agencia / freelance</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <div style="flex:1">
+            <label for="store">URL tienda (opcional)</label>
+            <input id="store" name="store" placeholder="https://mi-tienda.com">
+          </div>
+          <div style="width:150px">
+            <label for="region">Región</label>
+            <select id="region" name="region">
+              <option>Argentina</option><option>Colombia</option><option>Perú</option><option>Brasil</option><option>Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:10px">
+          <label for="notes">¿Qué esperás resolver en 2 horas?</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Breve: ejemplo - mejorar checkout / aumentar ticket"></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+          <button class="cta-btn" id="submitBtn">Enviar y sumarme</button>
+          <button type="button" class="cta-muted" id="closeModal">Cerrar</button>
+        </div>
+
+        <div class="foot-note">Al enviar te agrego a la lista de interesados. Si llegamos al cupo objetivo, confirmaremos fecha y link por email/WhatsApp.</div>
+      </form>
+    </div>
+
+    <!-- Simple success toast -->
+    <div id="toast" style="position:fixed;right:20px;bottom:20px;display:none;">
+      <div class="success" id="toastMsg">Te sumaste a la lista. ¡Gracias! Revisá tu mail.</div>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     JS mínimo para demo:
+     - controla modal
+     - simula conteo de interesados (localStorage)
+     - cuando se alcanza target, muestra fecha (configurable)
+     - valida formulario y "envía" (simulado). Replace con fetch a tu endpoint.
+    ***********************/
+    (function(){
+      const openBtns = document.querySelectorAll('#openFormBtn, #openFormBtn2');
+      const modal = document.getElementById('modal');
+      const closeModal = document.getElementById('closeModal');
+      const submitBtn = document.getElementById('submitBtn');
+      const joinForm = document.getElementById('joinForm');
+      const toast = document.getElementById('toast');
+      const countDisplay = document.getElementById('countDisplay');
+      const targetDisplay = document.getElementById('targetDisplay');
+      const dateText = document.getElementById('dateText');
+
+      // CONFIGURABLE:
+      const STORAGE_KEY = 'wcro_interesados_v1';
+      const TARGET = 50;          // cambiar a 100 si querés
+      const CONFIRM_DATE = '3 de Agosto · 9am (GMT-3)'; // fecha a mostrar cuando alcance cupo
+      // Inicializa cuenta (puede venir de backend en producción)
+      function getCount(){
+        return parseInt(localStorage.getItem(STORAGE_KEY) || '0',10);
+      }
+      function setCount(n){ localStorage.setItem(STORAGE_KEY, String(n)); updateCountUI(); }
+
+      function updateCountUI(){
+        const c = getCount();
+        countDisplay.textContent = c;
+        targetDisplay.textContent = TARGET;
+        if(c >= TARGET){
+          dateText.textContent = CONFIRM_DATE;
+        } else {
+          dateText.textContent = 'A confirmar al alcanzar el cupo';
+        }
+      }
+
+      // modal toggles
+      openBtns.forEach(b=>b.addEventListener('click', ()=> showModal()));
+      document.getElementById('openInfoBtn').addEventListener('click', ()=> {
+        // Scroll to bonos
+        document.getElementById('bonos').scrollIntoView({behavior:'smooth', block:'center'});
+      });
+      closeModal.addEventListener('click', ()=> hideModal());
+      function showModal(){ modal.classList.add('show'); modal.setAttribute('aria-hidden','false'); document.getElementById('name').focus(); }
+      function hideModal(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+
+      // simple validation + "submit"
+      submitBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if(!name || !email){ alert('Completá nombre y email por favor.'); return; }
+
+        // --- Aquí reemplazar por fetch() a tu API / Zapier / Make / webhook que mande a WhatsApp / Google Sheets ---
+        // Simulación: incrementa contador local
+        const current = getCount();
+        setCount(current + 1);
+
+        // Mostrar toast y cerrar modal
+        showToast('Te sumaste a la lista. Revisá tu email para más info.');
+        hideModal();
+        joinForm.reset();
+      });
+
+      function showToast(msg){
+        document.getElementById('toastMsg').textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(()=> toast.style.display = 'none', 4200);
+      }
+
+      // init UI
+      updateCountUI();
+
+      // Exponer funciones para debug (opcional)
+      window.__wcro = {getCount, setCount};
+    })();
+  </script>
+</body>
+</html>

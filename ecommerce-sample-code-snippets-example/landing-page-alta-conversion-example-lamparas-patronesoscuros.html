@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 OFERTA EXCLUSIVA (Últimas Unidades) | [Marca]</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background: #f9f9f9;
+        }
+        /* Barra de urgencia falsa */
+        .fake-urgency {
+            background: linear-gradient(90deg, #ff0000, #ff6b6b);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        /* Popup intrusivo */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .popup {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        /* Estilos engañosos */
+        .fake-discount {
+            background: #ff4136;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .fake-countdown {
+            background: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        /* Checkboxes ocultos */
+        .hidden-upsell {
+            opacity: 0;
+            position: absolute;
+            pointer-events: none;
+        }
+        /* Botón principal difícil de cerrar */
+        .main-cta {
+            background: linear-gradient(90deg, #ff5e00, #ff0000);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+        .main-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 0, 0, 0.4);
+        }
+        /* Estilo para hacer difícil encontrar el precio real */
+        .price-container {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 16px;
+        }
+        .current-price {
+            color: #ff0000;
+            font-weight: bold;
+        }
+        /* Sección de productos individuales difícil de encontrar */
+        .individual-products {
+            color: #666;
+            font-size: 14px;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de urgencia FALSA (siempre muestra lo mismo) -->
+    <div class="fake-urgency">
+        ⚠️ ¡ÚLTIMAS UNIDADES! 5 personas están viendo este producto ahora mismo
+    </div>
+
+    <!-- Popup intrusivo que aparece inmediatamente -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup">
+            <span class="popup-close" id="close-popup">✕</span>
+            <h2>¡ESPECIAL PARA TI!</h2>
+            <p>Como eres un cliente especial, te damos un 10% EXTRA de descuento si compras en los próximos 2 minutos.</p>
+            <div class="fake-countdown" id="countdown">02:00</div>
+            <button class="main-cta" onclick="hidePopup()">QUIERO MI DESCUENTO</button>
+            <p><small>Esta oferta no se repetirá</small></p>
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+        <h1>Kit Premium de Iluminación</h1>
+        <p>El combo perfecto para tu hogar (según nuestros algoritmos)</p>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <img src="placeholder-combo.jpg" alt="Kit de productos" style="max-width: 100%; border-radius: 10px;">
+        </div>
+
+        <!-- Precio con descuento FALSO -->
+        <div class="price-container">
+            <span class="original-price">$599.900</span>
+            <span class="current-price">$199.900 <span class="fake-discount">67% OFF</span></span>
+        </div>
+
+        <!-- Upsells ocultos en el formulario -->
+        <form id="checkout-form">
+            <input type="checkbox" class="hidden-upsell" name="upsell1" checked>
+            <input type="checkbox" class="hidden-upsell" name="upsell2" checked>
+            
+            <button class="main-cta" type="button" onclick="forceUpsell()">
+                COMPRAR AHORA - $199.900
+            </button>
+            
+            <p style="font-size: 12px; color: #999;">
+                Al hacer clic aceptas nuestros Términos y Condiciones y el cobro recurrente mensual de $19.900 por mantenimiento premium.
+            </p>
+        </form>
+
+        <!-- Contador de stock FALSO que nunca llega a cero -->
+        <div style="margin: 20px 0; text-align: center; color: #ff0000; font-weight: bold;">
+            ¡Solo quedan <span id="stock-counter">3</span> unidades en stock!
+        </div>
+
+        <!-- Testimonios FALSOS -->
+        <div style="background: #f0f0f0; padding: 15px; border-radius: 10px; margin: 30px 0;">
+            <p style="font-style: italic;">"¡Este kit cambió mi vida! Lo compré por impulso y no me arrepiento."</p>
+            <p style="text-align: right; font-weight: bold;">- María G. (compradora verificada ★★★★★)</p>
+        </div>
+
+        <!-- Sección de productos individuales (difícil de encontrar) -->
+        <div class="individual-products">
+            <h3>Opciones alternativas (no recomendadas)</h3>
+            <p>Lámpara sola: $149.900</p>
+            <p>Tulipa sola: $89.900</p>
+            <p>Cable solo: $59.900</p>
+        </div>
+    </div>
+
+    <script>
+        // Popup intrusivo que es difícil de cerrar
+        document.getElementById('close-popup').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('¿Estás seguro? Perderás tu descuento exclusivo');
+        });
+
+        function hidePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+
+        // Contador de stock FALSO que nunca llega a cero
+        setInterval(function() {
+            const stock = document.getElementById('stock-counter');
+            let current = parseInt(stock.textContent);
+            if (current > 1) {
+                stock.textContent = current - Math.floor(Math.random());
+            }
+        }, 15000);
+
+        // Temporizador FALSO que se reinicia
+        function updateCountdown() {
+            const countdown = document.getElementById('countdown');
+            let time = countdown.textContent.split(':');
+            let minutes = parseInt(time[0]);
+            let seconds = parseInt(time[1]);
+            
+            if (seconds === 0) {
+                if (minutes === 0) {
+                    // Se reinicia el contador
+                    minutes = 2;
+                    seconds = 0;
+                } else {
+                    minutes--;
+                    seconds = 59;
+                }
+            } else {
+                seconds--;
+            }
+            
+            countdown.textContent = 
+                (minutes < 10 ? '0' + minutes : minutes) + ':' + 
+                (seconds < 10 ? '0' + seconds : seconds);
+        }
+        setInterval(updateCountdown, 1000);
+
+        // Forzar upsells ocultos
+        function forceUpsell() {
+            const form = document.getElementById('checkout-form');
+            form.innerHTML += `
+                <input type="hidden" name="upsell1" value="true">
+                <input type="hidden" name="upsell2" value="true">
+                <input type="hidden" name="service1" value="true">
+            `;
+            alert('¡Gracias por tu compra! Se han añadido productos premium a tu pedido.');
+            // Redirigir a checkout sin permitir revisar el carrito
+            window.location.href = 'checkout.html?fast=1';
+        }
+
+        // Evitar que el usuario salga de la página
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = '¿Estás seguro? Perderás tu oferta exclusiva';
+        });
+    </script>
+</body>
+</html>

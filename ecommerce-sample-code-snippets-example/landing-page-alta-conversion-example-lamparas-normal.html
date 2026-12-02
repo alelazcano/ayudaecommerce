@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit Premium Lámpara Decorativa | [Marca]</title>
+    <style>
+        /* Reset Básico */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; color: #333; }
+
+        /* Urgencia */
+        .urgency-bar {
+            background: #FF4136; color: white; text-align: center; padding: 10px;
+            font-size: 14px; font-weight: bold;
+        }
+
+        /* Hero: Combo */
+        .hero { text-align: center; padding: 20px; }
+        .combo-highlight { display: flex; justify-content: center; gap: 30px; margin: 20px 0; }
+        .combo-price { text-align: left; }
+        .old-price { text-decoration: line-through; color: #999; }
+        .new-price { font-size: 28px; font-weight: bold; color: #FF4136; }
+        .discount { background: #FF4136; color: white; padding: 3px 8px; border-radius: 3px; font-size: 14px; }
+        .stock-warning { color: #FF4136; font-size: 14px; }
+
+        /* Upsell */
+        .upsell, .services { 
+            max-width: 600px; margin: 30px auto; padding: 15px; 
+            border: 1px solid #eee; border-radius: 5px;
+        }
+        .upsell-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+        /* Trust Badges */
+        .trust-badges { 
+            display: flex; justify-content: center; gap: 20px; 
+            margin: 40px 0; font-size: 14px;
+        }
+
+        /* Sticky CTA (Móvil) */
+        .sticky-cta {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0;
+            background: white; padding: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        .sticky-cta button { 
+            width: 100%; padding: 15px; background: #FF4136; 
+            color: white; border: none; font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .combo-highlight { flex-direction: column; align-items: center; }
+            .sticky-cta { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Urgencia -->
+    <div class="urgency-bar">
+        <p>🚨 <strong>OFERTA POR TIEMPO LIMITADO</strong>: Kit Completo + 2 Servicios Gratis 🔥</p>
+    </div>
+
+    <!-- Hero: Combo Destacado -->
+    <section class="hero">
+        <h1>Kit Decoración Elegante</h1>
+        <p>3 productos diseñados para armonizar en tu espacio.</p>
+        <div class="combo-highlight">
+            <img src="placeholder-combo.jpg" alt="Kit Lámpara + Tulipa + Cable Estilo">
+            <div class="combo-price">
+                <p class="old-price">$299.900</p>
+                <p class="new-price">$199.900 <span class="discount">(33% OFF)</span></p>
+                <button id="combo-cta">COMPRAR KIT AHORA</button>
+                <p class="stock-warning">⚠️ Solo quedan 5 kits</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upsell: Productos Opcionales -->
+    <section class="upsell">
+        <h2>¿Necesitas algo más? <small>(Opcional)</small></h2>
+        <div class="upsell-grid">
+            <div class="upsell-item">
+                <input type="checkbox" id="upsell1" checked>
+                <label for="upsell1">Buscapolos (+$9.900)</label>
+            </div>
+            <div class="upsell-item">
+                <input type="checkbox" id="upsell2" checked>
+                <label for="upsell2">Cinta Aisladora (+$4.900)</label>
+            </div>
+            <!-- ... más items -->
+        </div>
+    </section>
+
+    <!-- Upsell: Servicios -->
+    <section class="services">
+        <h2>Servicios Adicionales <small>(Recomendado)</small></h2>
+        <div class="service-option">
+            <input type="checkbox" id="service1" checked>
+            <label for="service1">Instalación Profesional (+$29.900)</label>
+        </div>
+    </section>
+
+    <!-- Productos Individuales (Respaldo) -->
+    <section class="individual-products">
+        <h2>O compra por separado:</h2>
+        <div class="product-grid">
+            <div class="product">
+                <img src="placeholder-lampara.jpg" alt="Lámpara Decorativa">
+                <p>Lámpara Elegante</p>
+                <p>$89.900</p>
+                <button>AÑADIR AL CARRITO</button>
+            </div>
+            <!-- ... otros 2 productos -->
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+        <div>🔒 Pago Seguro</div>
+        <div>🚚 Envío Gratis</div>
+        <div>🔄 30 Días Devolución</div>
+    </div>
+
+    <!-- Sticky CTA (Móvil) -->
+    <div class="sticky-cta">
+        <button id="sticky-combo-cta">QUIERO EL KIT (33% OFF)</button>
+    </div>
+
+    <script>
+        // Contador de Stock (Fake Scarcity)
+        let stock = 5;
+        setInterval(() => {
+            stock -= Math.random() < 0.3 ? 1 : 0;
+            if (stock < 0) stock = 0;
+            document.querySelector('.stock-warning').textContent = `⚠️ Solo quedan ${stock} kits`;
+        }, 30000);
+
+        // Scroll a CTA
+        document.getElementById('sticky-combo-cta').addEventListener('click', () => {
+            document.getElementById('combo-cta').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Guardar selección upsell
+        document.querySelectorAll('.upsell-item input, .service-option input').forEach(item => {
+            item.addEventListener('change', (e) => {
+                if (e.target.checked) console.log(`Añadido: ${e.target.nextElementSibling.textContent}`);
+            });
+        });
+    </script>
+</body>
+</html>

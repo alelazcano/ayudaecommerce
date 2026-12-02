@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit de Iluminación Decorativa | [Marca Accesible]</title>
+    <style>
+        /* Reset accesible */
+        :root {
+            --primary: #2E7D32; /* Verde accesible (contraste AA) */
+            --secondary: #1565C0;
+            --text: #212121;
+            --background: #FFFFFF;
+            --error: #C62828;
+            --focus-ring: 3px solid #0D47A1;
+            --font-main: 'Segoe UI', Roboto, -apple-system, sans-serif;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            color: var(--text);
+            background: var(--background);
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        /* Tipografía accesible */
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+        }
+        
+        /* Enfoque visible para teclado */
+        :focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: 2px;
+        }
+        
+        /* Contraste garantizado */
+        a, button {
+            color: var(--secondary);
+        }
+        
+        /* Botones accesibles */
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            min-width: 44px; /* Tamaño mínimo para tacto */
+            min-height: 44px;
+        }
+        
+        button:hover, button:focus {
+            opacity: 0.9;
+        }
+        
+        button.secondary {
+            background: var(--background);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        /* Layout semántico */
+        header, main, section, footer {
+            display: block;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Navegación por teclado */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--text);
+            color: white;
+            padding: 1rem;
+            z-index: 100;
+        }
+        
+        .skip-link:focus {
+            left: 0;
+        }
+        
+        /* Imágenes accesibles */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .product-image {
+            border-radius: 8px;
+            background: #f5f5f5;
+        }
+        
+        /* Formularios accesibles */
+        input, label {
+            display: block;
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type="checkbox"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        
+        /* Precios claros */
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #757575;
+            font-size: 1rem;
+        }
+        
+        /* Tarjetas de producto */
+        .product-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Modo alto contraste */
+        @media (forced-colors: active) {
+            :root {
+                --primary: LinkText;
+                --text: ButtonText;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enlace de salto para navegación por teclado -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    
+    <!-- Cabecera semántica -->
+    <header role="banner">
+        <h1>Kit de Iluminación Decorativa</h1>
+        <p>Diseñado para todos los hogares</p>
+    </header>
+    
+    <!-- Contenido principal -->
+    <main id="main-content" role="main">
+        <section aria-labelledby="combo-title">
+            <h2 id="combo-title">Nuestro Combo Recomendado</h2>
+            
+            <div class="product-card">
+                <img 
+                    src="lampara-combo.jpg" 
+                    alt="Kit completo: lámpara decorativa con tulipa de vidrio y cable estilo industrial" 
+                    class="product-image"
+                    loading="lazy"
+                >
+                
+                <div class="price">
+                    <span class="original-price" aria-label="Precio original: 299.900 pesos">$299.900</span>
+                    <span>$199.900 <span aria-hidden="true">(33% OFF)</span></span>
+                    <span class="sr-only">33 por ciento de descuento</span>
+                </div>
+                
+                <p>Incluye:</p>
+                <ul>
+                    <li>Lámpara decorativa principal</li>
+                    <li>Tulipa de vidrio</li>
+                    <li>Cable estilo industrial</li>
+                </ul>
+                
+                <button id="combo-cta" aria-label="Añadir kit completo al carrito por 199.900 pesos">
+                    Añadir al Carrito - $199.900
+                </button>
+            </div>
+        </section>
+        
+        <!-- Upsells opcionales y accesibles -->
+        <section aria-labelledby="upsell-title">
+            <h2 id="upsell-title">¿Necesitas algo más? <span class="secondary-text">(Opcional)</span></h2>
+            
+            <div class="product-card">
+                <h3>Accesorios Adicionales</h3>
+                
+                <div class="upsell-option">
+                    <input 
+                        type="checkbox" 
+                        id="upsell1" 
+                        name="buscapolos"
+                        aria-describedby="upsell1-desc"
+                    >
+                    <label for="upsell1">
+                        Buscapolos - $9.900
+                        <span id="upsell1-desc" class="sr-only">Producto opcional no incluido en el paquete principal</span>
+                    </label>
+                </div>
+                
+                <div class="upsell-option">
+                    <input 
+                        type="checkbox" 
+                        id="upsell2" 
+                        name="cinta-aisladora"
+                        aria-describedby="upsell2-desc"
+                    >
+                    <label for="upsell2">
+                        Cinta Aisladora - $4.900
+                        <span id="upsell2-desc" class="sr-only">Producto opcional no incluido en el paquete principal</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <h3>Servicios Profesionales</h3>
+                
+                <div class="upsell-option">
+                    <input 
+                        type="checkbox" 
+                        id="service1" 
+                        name="instalacion"
+                        aria-describedby="service1-desc"
+                    >
+                    <label for="service1">
+                        Instalación Profesional - $29.900
+                        <span id="service1-desc" class="sr-only">Servicio opcional no incluido en el paquete principal</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Productos individuales con igual importancia -->
+        <section aria-labelledby="individual-title">
+            <h2 id="individual-title">También puedes comprar por separado</h2>
+            
+            <div class="product-card">
+                <h3>Lámpara Decorativa</h3>
+                <img 
+                    src="lampara-sola.jpg" 
+                    alt="Lámpara decorativa individual" 
+                    class="product-image"
+                    loading="lazy"
+                >
+                <div class="price">$89.900</div>
+                <button aria-label="Añadir lámpara decorativa al carrito por 89.900 pesos">
+                    Añadir al Carrito
+                </button>
+            </div>
+            
+            <!-- Más productos individuales -->
+        </section>
+    </main>
+    
+    <!-- Pie de página accesible -->
+    <footer role="contentinfo">
+        <h2>Garantías y Soporte</h2>
+        <ul>
+            <li>Envío gratuito a todo el país</li>
+            <li>Devoluciones sin costo en 30 días</li>
+            <li>Garantía de 2 años en todos los productos</li>
+        </ul>
+        
+        <h2>¿Necesitas ayuda?</h2>
+        <p>
+            Llámanos al <a href="tel:+573001234567">300 123 4567</a> o 
+            escríbenos a <a href="mailto:soporte@marca.com">soporte@marca.com</a>
+        </p>
+        
+        <div role="region" aria-label="Métodos de pago">
+            <h3>Métodos de pago aceptados:</h3>
+            <img 
+                src="medios-pago.png" 
+                alt="Aceptamos todas las tarjetas de crédito, débito, PSE y efectivo" 
+                style="max-width: 300px;"
+            >
+        </div>
+    </footer>
+    
+    <script>
+        // JS no intrusivo - carga diferida
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mejora progresiva para usuarios con JS
+            document.documentElement.classList.remove('no-js');
+            document.documentElement.classList.add('js');
+            
+            // Manejo accesible del carrito
+            const comboBtn = document.getElementById('combo-cta');
+            comboBtn.addEventListener('click', function() {
+                const upsells = [
+                    ...document.querySelectorAll('input[type="checkbox"]:checked')
+                ].map(item => item.name);
+                
+                // Confirmación clara antes de comprar
+                const confirmation = confirm(
+                    '¿Deseas añadir el kit completo' + 
+                    (upsells.length ? ' con ' + upsells.join(', ') : '') + 
+                    ' al carrito?'
+                );
+                
+                if (confirmation) {
+                    // Redirección clara con parámetros visibles
+                    window.location.href = '/carrito?kit=completo&upsells=' + upsells.join(',');
+                }
+            });
+            
+            // Soporte para teclado
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    // Cerrar cualquier modal abierto
+                    closeModals();
+                }
+            });
+        });
+        
+        // Clase para contenido oculto visualmente pero accesible a lectores de pantalla
+        function addSrOnly() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .sr-only {
+                    position: absolute;
+                    width: 1px;
+                    height: 1px;
+                    padding: 0;
+                    margin: -1px;
+                    overflow: hidden;
+                    clip: rect(0, 0, 0, 0);
+                    white-space: nowrap;
+                    border-width: 0;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        addSrOnly();
+    </script>
+</body>
+</html>

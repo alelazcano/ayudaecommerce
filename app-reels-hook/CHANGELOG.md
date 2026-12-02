@@ -1,0 +1,55 @@
+# Changelog
+
+Cronología retrospectiva ilustrativa de las funcionalidades del proyecto; las fechas representan etapas de referencia y no commits históricos.
+
+## 2026-12-02 · v2.6
+- Nuevo formato Anuncios (beta), basado en Secuencia.
+- Zoom progresivo y de impacto por clip, velocidad 0,8× a 2× y capa de color con opacidad.
+- Barra de progreso realista o de retención sobre la duración total del anuncio.
+- Cálculo de duración, transiciones y exportación según la velocidad de cada clip.
+
+## 2026-11-29 · v2.5
+- CTA opcional en el último clip, flecha, emojis y animación.
+- Descarga repetida sin reprocesar y detección de cambios.
+
+## 2026-11-25 · v2.4
+- Duración entera por clip y copia global.
+- Transiciones por unión y progreso de exportación.
+- Entrada de texto con latido.
+
+## 2026-11-18 · v2.3
+- Calidad configurable: 8, 12 y 20 Mbps.
+- Carga y liberación progresiva de clips.
+
+## 2026-11-10 · v2.2
+- Fundido cruzado, deslizamiento y zoom suave con GSAP.
+- Duración de transición y mezcla gradual de audio.
+
+## 2026-11-04 · v2.1
+- Recorte por duración, audio y tipografías.
+- Texto con caja, contorno, sombra o fondo transparente.
+
+## 2026-10-30 · v2.0
+- Separación de datos mediante router de API y archivos JSON simulados.
+- Recursos de hooks, perfiles e historial preparados para migración a una API remota.
+
+## 2026-10-12 · v1.3
+- Secuencia de hasta diez clips, orden y frase por clip.
+- Descripción única y exportación de un Reel.
+
+## 2026-09-16 · v1.2
+- Exportación local vertical mediante Canvas y MediaRecorder.
+- Edición de posición, tamaño y color.
+
+## 2026-08-20 · v1.1
+- Perfil comercial y configuración de CTA.
+- Dos créditos diarios y formato B-roll.
+
+## 2026-07-15 · v1.0
+- Maqueta inicial y flujo de creación diaria.
+
+## Próximas mejoras
+- Evaluar un editor/servicio JSON con validación e historial de versiones.
+- Incorporar más de 1000 hooks, selección aleatoria y adaptación con IA.
+- Registrar hooks utilizados por perfil y evitar repeticiones.
+- Autenticación, membresías y persistencia mediante API remota.

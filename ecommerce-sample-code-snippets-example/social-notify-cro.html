@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notificaciones con Animaciones</title>
+  <script src="https://cdn.jsdelivr.net/npm/popmotion@8.7.4/dist/popmotion.global.min.js"></script>
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: system-ui, sans-serif;
+      padding: 2rem;
+    }
+
+    .notification-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .notif {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    /* --- Modelo 1 --- */
+    .notif-model-1 {
+      background: #ffffff;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      color: #333;
+    }
+
+    /* --- Modelo 2 --- */
+    .notif-model-2 {
+      background: #212121;
+      color: #f1f1f1;
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .notif-model-2 .bell {
+      font-size: 1.4rem;
+      display: inline-block;
+    }
+
+    /* --- Modelo 3 --- */
+    .notif-model-3 {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 1rem;
+      border-left: 6px solid #4caf50;
+      border-radius: 10px;
+    }
+
+    /* --- Modelo 4 --- */
+    .notif-model-4 {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .notif-model-4 .bar {
+      height: 6px;
+      background: linear-gradient(90deg, #ff6a00, #fbc02d);
+      width: 0%;
+    }
+
+    .notif-model-4 .content {
+      padding: 1rem;
+      color: #444;
+    }
+
+    /* --- Modelo 5 --- */
+    .notif-model-5 {
+      background: #2196f3;
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      display: inline-block;
+      font-size: 0.95rem;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      align-self: flex-start;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="notification-container">
+    <div class="notif notif-model-1">
+      Juan compró este producto hace 2 minutos.
+    </div>
+
+    <div class="notif notif-model-2">
+      <span class="bell">🔔</span>
+      <span>María desde Córdoba reservó un turno hace 3 minutos.</span>
+    </div>
+
+    <div class="notif notif-model-3">
+      ✔️ Pedro compró este curso hace 10 minutos.
+    </div>
+
+    <div class="notif notif-model-4">
+      <div class="bar"></div>
+      <div class="content">
+        5 personas están viendo este producto ahora.
+      </div>
+    </div>
+
+    <div class="notif notif-model-5">
+      ¡Quedan solo 2 unidades disponibles!
+    </div>
+  </div>
+
+  <script>
+    const { animate, styler, easing } = window.popmotion;
+
+    // Animaciones de entrada para cada notificación
+    document.querySelectorAll('.notif').forEach((el, i) => {
+      const s = styler(el);
+      animate({
+        from: { opacity: 0, y: 40 },
+        to: { opacity: 1, y: 0 },
+        ease: easing.easeOut,
+        duration: 600,
+        delay: i * 600,
+        onUpdate: v => {
+          s.set({
+            opacity: v.opacity,
+            transform: `translateY(${v.y}px)`
+          });
+        }
+      });
+    });
+
+    // Animar campanita con rotación tipo campaneo
+    const bell = document.querySelector('.notif-model-2 .bell');
+    if (bell) {
+      const bellStyler = styler(bell);
+      setInterval(() => {
+        animate({
+          from: { rotate: -15 },
+          to: { rotate: 15 },
+          duration: 300,
+          ease: easing.easeInOut,
+          yoyo: 1,
+          onUpdate: v => {
+            bellStyler.set({ rotate: `${v.rotate}deg` });
+          }
+        });
+      }, 1500);
+    }
+
+    // Barra de progreso en modelo 4
+    const bar = document.querySelector('.notif-model-4 .bar');
+    if (bar) {
+      const barStyler = styler(bar);
+      animate({
+        from: 0,
+        to: 100,
+        duration: 3000,
+        ease: easing.easeOut,
+        onUpdate: v => {
+          barStyler.set({ width: `${v}%` });
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
