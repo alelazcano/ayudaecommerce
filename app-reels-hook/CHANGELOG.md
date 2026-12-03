@@ -2,6 +2,13 @@
 
 Cronología retrospectiva ilustrativa de las funcionalidades del proyecto; las fechas representan etapas de referencia y no commits históricos.
 
+## 2026-12-02 · v2.8
+- Historial, perfil y borrador activo persistentes entre sesiones y actualizaciones del mismo origen.
+- Migración de borradores de la sesión anterior cuando todavía están disponibles.
+- Panel Debug con respaldo ZIP portable, importación, estadísticas, errores, cuota y solicitud de persistencia.
+- Saltos manuales de línea en preview y exportación, incluida la secuencia literal de barra invertida y n.
+- Aviso de exportación rojo y más visible.
+
 ## 2026-12-02 · v2.7.3
 - Mayor tolerancia de carga y espera por inactividad de cada clip durante la exportación, sin límite rígido de tiempo total.
 - Pausa y reanudación automática de reproducción y grabación al cambiar de pestaña.
